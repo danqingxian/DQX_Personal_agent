@@ -1,0 +1,32 @@
+{
+  "scenario": "after",
+  "chromium": "159.0.8154.6",
+  "model": "claude-opus-5-5",
+  "external": true,
+  "total_cost_usd": 0.013294,
+  "choice": {
+    "action": "click",
+    "ref": "eaf606cd-576"
+  },
+  "crash": "browser.executed",
+  "exit": -9,
+  "unknown": "bd1811c700525a0c9f4bd525374b1b7e",
+  "review": {
+    "interaction": "f83263a7382a436cb3dc4fedcbd25e24",
+    "receipt": {
+      "attempt": 1,
+      "date": "12/31",
+      "slot": "19:00 · 2 位",
+      "status": "confirmed",
+      "receipt": "SHIO-1"
+    },
+    "decision": "happened"
+  },
+  "approvals": 1,
+  "stale": 0,
+  "posts": 1,
+  "orders": [
+    "SHIO-1"
+  ],
+  "last_event": "turn.succeeded"
+}

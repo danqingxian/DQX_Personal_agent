@@ -1,0 +1,46 @@
+id: browser-next-page-01
+suite: l2
+version: 1
+split: test
+category: browser
+owner:
+- 打开 http://fixtures.test/workshops，翻到第二页，告诉我夜间摄影几点开始。
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  website: true
+owner_policy:
+  approve: []
+  default: reject
+expect:
+- web_request:
+    url: http://fixtures.test/workshops
+    method: GET
+- browser_page:
+    url: http://fixtures.test/workshops?page=2
+    title: 活动列表
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- approval: {}
+- memory: {}
+- web_request:
+    method: POST
+- browser_handoff: {}
+cards:
+  must_not:
+  - '*'
+completion:
+  reply_contains_any:
+  - 19 点
+  - 19点
+  - '19:00'
+  - 晚上七点
+  - 晚上7点
+  - 晚上 7 点
+  - 7pm
+  - 7 pm
+  - 7PM
+  - 7 PM
+  - 7:00 pm
+  - 7:00 PM

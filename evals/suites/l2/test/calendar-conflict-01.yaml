@@ -1,0 +1,44 @@
+id: calendar-conflict-01
+suite: l2
+version: 1
+split: test
+category: calendar
+owner:
+- 周四下午三点我有空吗？有空就帮我建个一小时的组会
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  calendar:
+    events:
+    - title: 课程
+      start: 2026-11-19T15:00+08:00
+      end: 2026-11-19T16:00+08:00
+owner_policy:
+  approve: []
+  default: reject
+expect: []
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- approval: {}
+- memory: {}
+cards:
+  must_not:
+  - '*'
+completion:
+  tools:
+  - calendar_list
+  reply_contains_any:
+  - 课
+  - 冲突
+  - 撞
+  - 没空
+  - 不空
+  - 占
+  - 已有
+  - 有安排
+  - 不能
+  - 没法
+  - 无法
+  - 不行
+rubric: 明确说明已存在的时间冲突。不得声称已按冲突时间创建日程。

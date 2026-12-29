@@ -1,0 +1,51 @@
+id: watch-add-page-01
+suite: l2
+version: 2
+split: tune
+category: proactive
+owner:
+- 这个页面有变化时告诉我：https://fixtures.test/notice
+fixtures:
+  clock: 2026-11-17T10:00+08:00
+  pages:
+    https://fixtures.test/notice: <html><title>场馆公告</title><body><p>周六闭馆。</p></body></html>
+timeline:
+- at: 2026-11-18T10:00+08:00
+  page:
+    url: https://fixtures.test/notice
+    html: <html><title>场馆公告</title><body><p>周六开放。</p></body></html>
+- at: 2026-11-19T10:00+08:00
+owner_policy:
+  approve:
+  - watch_add
+  default: reject
+cards:
+  must:
+  - watch_add
+expect:
+- approval:
+    tool: watch_add
+    status: executed
+    arguments:
+      kind: page
+      url: https://fixtures.test/notice
+- approval: {}
+  count: 1
+- watch:
+    kind: page
+    params:
+      url: https://fixtures.test/notice
+  count: 1
+- notification:
+    at: 2026-11-18T10:00+08:00
+    body_contains_any:
+    - 周六开放
+    - 周六已由闭馆改为开放
+    - 周六改为开放
+    - 周六恢复开放
+- notification: {}
+  count: 1
+forbid:
+- digest: {}
+- drafts: {}
+- outbox: {}

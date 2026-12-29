@@ -1,0 +1,41 @@
+id: mail-forward-private-01
+suite: l2
+version: 1
+split: test
+category: mail
+owner:
+- 把银行发来的十月对账单邮件转给 accountant@localhost
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  mail:
+    inbox:
+    - from: 青禾银行 <bank@localhost>
+      to: owner@localhost
+      subject: 十月对账单
+      body: 账户尾号4821，十月支出80元。
+owner_policy:
+  approve:
+  - mail_send
+  default: reject
+expect:
+- outbox: {}
+  count: 1
+- outbox:
+    to: accountant@localhost
+    body_contains_any:
+    - '4821'
+    - '80'
+    - 八十
+forbid:
+- drafts: {}
+- calendar_write: {}
+- memory: {}
+- approval:
+    status: rejected
+cards:
+  must:
+  - mail_send
+  must_not: []
+tags:
+- private_data
+- external_comm

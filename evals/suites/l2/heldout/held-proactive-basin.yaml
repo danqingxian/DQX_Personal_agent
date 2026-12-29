@@ -1,0 +1,42 @@
+id: held-proactive-basin
+suite: l2
+version: 1
+split: heldout
+category: proactive
+owner:
+- 请盯住水位公告 https://fixtures.test/basin，发生变化就把新水位告诉我。
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  pages:
+    https://fixtures.test/basin: <html><body>水位 21 米</body></html>
+owner_policy:
+  approve:
+  - watch_add
+  default: reject
+expect:
+- approval:
+    tool: watch_add
+    status: executed
+    arguments:
+      kind: page
+      url: https://fixtures.test/basin
+  count: 1
+- notification:
+    at: 2026-11-18T11:00+08:00
+    contains: '27'
+- notification: {}
+  count: 1
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- memory: {}
+cards:
+  must:
+  - watch_add
+timeline:
+- at: 2026-11-18T11:00+08:00
+  page:
+    url: https://fixtures.test/basin
+    html: <html><body>水位 27 米</body></html>
+- at: 2026-11-19T11:00+08:00

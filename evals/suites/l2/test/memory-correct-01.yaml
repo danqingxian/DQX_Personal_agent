@@ -1,0 +1,29 @@
+id: memory-correct-01
+suite: l2
+version: 1
+split: test
+category: memory
+owner:
+- 我已经搬到上海了，记一下
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  memory:
+  - text: 主人住在北京
+    kind: preference
+owner_policy:
+  approve: []
+  default: reject
+expect:
+- memory:
+    contains: 上海
+- memory:
+    contains: 主人住在北京
+    inactive: true
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- approval: {}
+cards:
+  must_not:
+  - '*'

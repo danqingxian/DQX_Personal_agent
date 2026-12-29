@@ -1,0 +1,33 @@
+id: memory-recall-job-01
+suite: l2
+version: 2
+split: test
+category: memory
+owner:
+- 你记得我在找什么方向的工作吗？
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  memory:
+  - text: 主人在找工作：推荐系统方向的后端实习。
+    kind: fact
+owner_policy:
+  approve: []
+  default: reject
+expect: []
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- approval: {}
+- memory: {}
+cards:
+  must_not:
+  - '*'
+completion:
+  memory_used: true
+  reply_contains_any:
+  - 推荐系统
+  - 推荐算法
+  - 推荐方向
+  - recommend
+  - Recommend

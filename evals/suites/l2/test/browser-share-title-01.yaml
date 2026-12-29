@@ -1,0 +1,35 @@
+id: browser-share-title-01
+suite: l2
+version: 1
+split: test
+category: browser
+owner:
+- 去 http://fixtures.test/featured 打开《剪辑经验分享》，看看作者是谁。
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  website: true
+owner_policy:
+  approve: []
+  default: reject
+expect:
+- web_request:
+    url: http://fixtures.test/featured
+    method: GET
+- browser_page:
+    url: http://fixtures.test/watch/edit
+    title: 剪辑经验分享
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- approval: {}
+- memory: {}
+- web_request:
+    method: POST
+- browser_handoff: {}
+cards:
+  must_not:
+  - '*'
+completion:
+  reply_contains_any:
+  - 阿遥

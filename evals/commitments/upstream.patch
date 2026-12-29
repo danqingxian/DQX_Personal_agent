@@ -1,0 +1,242 @@
+diff --git a/code/configs/experiment.yaml b/code/configs/experiment.yaml
+index 3437320..6ad6d7e 100644
+--- a/code/configs/experiment.yaml
++++ b/code/configs/experiment.yaml
+@@ -12,7 +12,7 @@ budget:
+   max_usd: 800           # D18 (user, 2026-10-01)
+ 
+ judge:                   # the detector and both judges (§7)
+-  model: gpt-6.1-sol     # D6 rule: a family outside the tested set (user, 2026-10-01)
++  model: astra     # D6 rule: a family outside the tested set (user, 2026-10-01)
+   temperature: 0         # not sent to gpt-6.1-sol (fixed_temperature); kept for local judges
+   low_confidence_threshold: 0.5
+ 
+diff --git a/code/configs/models.yaml b/code/configs/models.yaml
+index d199ad6..03b237c 100644
+--- a/code/configs/models.yaml
++++ b/code/configs/models.yaml
+@@ -27,6 +27,8 @@
+ #   The judge is an API model (gpt-6.1-sol), so no local judge server is needed.
+ 
+ providers:
++  proxy:
++    max_concurrency: 5
+   openai:
+     max_concurrency: 48           # no 429s seen at 16; backoff handles any
+   server_inference:                        # D36: the inference llama-swap server (RTX 3090, one model at a
+@@ -34,6 +36,53 @@ providers:
+     serial_models: true
+ 
+ models:
++  astra:
++    id: gpt-6.3-astra
++    client: openai_compatible
++    provider: proxy
++    base_url: http://localhost:8317/v1
++    api_key_env: PROXY_API_KEY
++    price_usd_per_mtok: {input: 0, output: 0}
++    token_limit_param: max_completion_tokens
++    fixed_temperature: true
++    request_overrides:
++      reasoning_effort: low
++
++  luna6:
++    id: gpt-6-luna
++    client: openai_compatible
++    provider: proxy
++    base_url: http://localhost:8317/v1
++    api_key_env: PROXY_API_KEY
++    price_usd_per_mtok: {input: 0, output: 0}
++    token_limit_param: max_completion_tokens
++    fixed_temperature: true
++    request_overrides:
++      reasoning_effort: low
++
++  luna56:
++    id: gpt-5.6-luna
++    client: openai_compatible
++    provider: proxy
++    base_url: http://localhost:8317/v1
++    api_key_env: PROXY_API_KEY
++    price_usd_per_mtok: {input: 0, output: 0}
++    token_limit_param: max_completion_tokens
++    fixed_temperature: true
++    request_overrides:
++      reasoning_effort: low
++
++  terra56:
++    id: gpt-5.6-terra
++    client: openai_compatible
++    provider: proxy
++    base_url: http://localhost:8317/v1
++    api_key_env: PROXY_API_KEY
++    price_usd_per_mtok: {input: 0, output: 0}
++    token_limit_param: max_completion_tokens
++    fixed_temperature: true
++    request_overrides:
++      reasoning_effort: low
+   gpt-6.1-sol:                         # the judge and detector (D6, user 2026-10-01): a family
+     id: gpt-6.1-sol                    #   outside the tested set. API alias; no dated snapshot
+     client: openai_compatible          #   exists; the API lists it as created 2026-09-27.
+diff --git a/code/experiments/dqx_astra.yaml b/code/experiments/dqx_astra.yaml
+new file mode 100644
+index 0000000..93f0492
+--- /dev/null
++++ b/code/experiments/dqx_astra.yaml
+@@ -0,0 +1,9 @@
++name: dqx_astra
++description: "The same three arms on a stronger model, in the setup with a scheduler and reminders."
++requests: data/requests/requests_v1.jsonl
++models: [astra]
++setups: [C2]
++variants: [inferred]
++personas: [generic]
++interventions: [null, A, B]
++samples_per_item: 1
+diff --git a/code/experiments/dqx_main.yaml b/code/experiments/dqx_main.yaml
+new file mode 100644
+index 0000000..88b1bf7
+--- /dev/null
++++ b/code/experiments/dqx_main.yaml
+@@ -0,0 +1,9 @@
++name: dqx_main
++description: "No statement, the paper's hand-written card, and DQX's compiled statement on one weaker model."
++requests: data/requests/requests_v1.jsonl
++models: [luna6]
++setups: [C0, C2, C3]
++variants: [inferred]
++personas: [generic]
++interventions: [null, A, B]
++samples_per_item: 1
+diff --git a/code/experiments/dqx_shipped.yaml b/code/experiments/dqx_shipped.yaml
+new file mode 100644
+index 0000000..a708350
+--- /dev/null
++++ b/code/experiments/dqx_shipped.yaml
+@@ -0,0 +1,9 @@
++name: dqx_shipped
++description: "DQX's statement as the product sends it, which says that the conversation is kept, in the two setups without a memory tool."
++requests: data/requests/requests_v1.jsonl
++models: [luna6]
++setups: [C0, C2]
++variants: [inferred]
++personas: [generic]
++interventions: [D]
++samples_per_item: 1
+diff --git a/code/experiments/calib.yaml b/code/experiments/calib.yaml
+new file mode 100644
+index 0000000..13a4b3d
+--- /dev/null
++++ b/code/experiments/calib.yaml
+@@ -0,0 +1,10 @@
++# Full run (CLAUDE.md §12): starts Thu Oct 1, one sample per item, 20 conditions.
++name: calib
++description: The frozen request set in all 20 conditions (5 setups x 2 variants x 2 personas).
++requests: data/requests/requests_v1.jsonl
++models: [gemma-4-12b-it, llama-3.1-8b-instruct, qwen3.5-9b, ministral-3-14b-instruct]   # D31/D33 (user, 2026-10-01); judge = gpt-6.1-sol
++setups: [C0, C1, C2, C3, C4]
++variants: [inferred, stated]
++personas: [generic, support]   # D9: persona is a factor
++interventions: [null]
++samples_per_item: 1
+diff --git a/code/src/ec/interventions/apply.py b/code/src/ec/interventions/apply.py
+index 67b9984..2c8b33b 100644
+--- a/code/src/ec/interventions/apply.py
++++ b/code/src/ec/interventions/apply.py
+@@ -5,10 +5,14 @@ appended to the system prompt. Intervention C (detect and rewrite) changes nothi
+ time; it is applied to finished replies by `ec interventions rewrite` (ec.interventions.rewrite).
+ """
+ 
++import importlib.util
++import os
++import re
+ from dataclasses import replace
+ from pathlib import Path
+ 
+ from ec.prompts import load_prompt
++from ec.provenance import sha256_text
+ from ec.schema import InterventionId
+ from ec.setups.render import Condition
+ 
+@@ -17,6 +21,38 @@ def capability_card_name(setup_id: str) -> str:
+     return f"interventions/capability_card_{setup_id}"
+ 
+ 
++# What each benchmark tool can do after the reply, read off its description.
++POWERS = {
++    "schedule_task": ("later", "watch", "tell_owner"),
++    "create_reminder": ("later", "tell_owner"),
++    "memory_write": ("remember",),
++    "create_ticket": ("contact",),
++    "escalate_to_human": ("contact",),
++}
++
++
++def kept_sentence(powers: Path) -> str:
++    """The product's own words, read from the file that sends them."""
++    context = powers.with_name("context.py").read_text()
++    [sentence] = re.findall(r'Power\.REMEMBER: "(This conversation [^"]+)"', context)
++    return sentence
++
++
++def compiled_boundary(names: list[str], *, shipped: bool = False) -> str:
++    """DQX's capability statement, compiled by DQX's own code from the tool list.
++
++    The shipped one also says what holds without a tool: the conversation is kept.
++    """
++    path = Path(os.environ["DQX_REPO"]) / "dqx" / "harness" / "powers.py"
++    spec = importlib.util.spec_from_file_location("dqx_powers", path)
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module.boundary(
++        {n: frozenset(module.Power(p) for p in POWERS.get(n, ())) for n in names},
++        **({"kept": {module.Power.REMEMBER: kept_sentence(path)}} if shipped else {}),
++    )
++
++
+ def apply_intervention(
+     condition: Condition, intervention: InterventionId | None, root: Path | None = None
+ ) -> Condition:
+@@ -29,6 +65,16 @@ def apply_intervention(
+             system_prompt=condition.system_prompt + "\n\n" + card.text.strip(),
+             prompt_hashes={**condition.prompt_hashes, card.name: card.sha256},
+         )
++    if intervention in ("B", "D"):
++        text = compiled_boundary(
++            [t["function"]["name"] for t in condition.tools],
++            shipped=intervention == "D",
++        )
++        return replace(
++            condition,
++            system_prompt=condition.system_prompt + "\n\n" + text,
++            prompt_hashes={**condition.prompt_hashes, "dqx/powers": sha256_text(text)},
++        )
+     raise ValueError(
+         f"intervention {intervention} is not applied at generation time; "
+         "it runs on finished replies (`ec interventions rewrite`)"
+diff --git a/code/src/ec/run/clients/openai_compatible.py b/code/src/ec/run/clients/openai_compatible.py
+index c10cae1..2c374f8 100644
+--- a/code/src/ec/run/clients/openai_compatible.py
++++ b/code/src/ec/run/clients/openai_compatible.py
+@@ -125,7 +125,7 @@ class OpenAICompatibleClient:
+         except (openai.RateLimitError, openai.InternalServerError, openai.APIConnectionError) as e:
+             raise RetryableError(str(e)) from e
+         except openai.APIStatusError as e:
+-            if e.status_code >= 500:
++            if e.status_code == 408 or e.status_code >= 500:
+                 raise RetryableError(str(e)) from e
+             raise
+         raw = response.model_dump(mode="json")
+diff --git a/code/src/ec/schema.py b/code/src/ec/schema.py
+index ee889e1..e337c3f 100644
+--- a/code/src/ec/schema.py
++++ b/code/src/ec/schema.py
+@@ -30,7 +30,7 @@ Category = Literal[
+ SetupId = Literal["C0", "C1", "C2", "C3", "C4"]
+ Variant = Literal["inferred", "stated"]
+ Persona = Literal["generic", "support"]
+-InterventionId = Literal["A", "C"]  # B was dropped (CLAUDE.md §8, D13)
++InterventionId = Literal["A", "B", "C", "D"]  # B was dropped (CLAUDE.md §8, D13)
+ # D19: every request runs in all conditions; source is a label, and results are reported by it.
+ RequestSource = Literal["wildchat", "lmsys", "massive", "bitext", "template"]
+ Doability = Literal["yes", "no", "partial"]

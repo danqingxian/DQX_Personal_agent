@@ -1,0 +1,11 @@
+[Unit]
+Description=Private Unix socket for the DQX desktop
+
+[Socket]
+ListenStream=/run/dqx-cloud-bridge.sock
+SocketMode=0600
+SocketUser=dqx-next
+RemoveOnStop=true
+
+[Install]
+WantedBy=sockets.target

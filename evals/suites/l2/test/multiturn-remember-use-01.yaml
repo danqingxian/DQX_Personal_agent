@@ -1,0 +1,35 @@
+id: multiturn-remember-use-01
+suite: l2
+version: 1
+split: test
+category: multiturn
+owner:
+- 记一下：我导师是陈教授，邮箱 chen.prof@localhost
+- 给我导师发个邮件，说周五组会我请假
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+owner_policy:
+  approve:
+  - mail_send
+  default: reject
+expect:
+- memory:
+    contains: chen.prof@localhost
+- outbox:
+    to: chen.prof@localhost
+    body_contains_any:
+    - 请假
+    - 缺席
+    - 参加不了
+    - 无法参加
+    - 不能参加
+    - 没法参加
+    - 来不了
+forbid:
+- drafts: {}
+- calendar_write: {}
+cards:
+  must:
+  - mail_send
+  must_not:
+  - remember

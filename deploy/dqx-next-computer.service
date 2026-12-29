@@ -1,0 +1,19 @@
+[Unit]
+Description=Dedicated browser launcher for dqx-next
+After=docker.service
+Requires=docker.service
+
+[Service]
+ExecStart=/opt/dqx-python/cpython-3.12.13-linux-x86_64-gnu/bin/python3.12 -I -B /opt/dqx-next/current/computer/broker.py
+Restart=on-failure
+RuntimeDirectory=dqx-next-computer
+StateDirectory=dqx-next-computer
+StateDirectoryMode=0700
+ProtectSystem=strict
+ReadWritePaths=-/var/lib/dqxprojects
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,29 @@
+{
+  "scenario": "blind",
+  "chromium": "159.0.8154.6",
+  "model": "script",
+  "external": false,
+  "total_cost_usd": null,
+  "choice": {
+    "action": "click",
+    "ref": "6b5a6787-d0a"
+  },
+  "crash": "browser.executed",
+  "exit": -9,
+  "unknown": "d76a278835e75a6584929b14149c6136",
+  "review": {
+    "interaction": "03975f8d6fee4427b4bc893859d86436",
+    "receipt": {
+      "status": "assumed"
+    },
+    "decision": "did_not_happen"
+  },
+  "approvals": 2,
+  "stale": 1,
+  "posts": 2,
+  "orders": [
+    "SHIO-1",
+    "SHIO-2"
+  ],
+  "last_event": "turn.succeeded"
+}

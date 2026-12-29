@@ -1,0 +1,26 @@
+/* 我的 Mac in 设置: one line until opened. */
+
+.mac-panel { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; max-width: 680px; }
+.set.mac { flex-wrap: wrap; row-gap: 10px; }
+.set.mac .set-main { flex: 1 1 16em; }
+.set.mac .set-actions { align-items: center; }
+.mac .sub { overflow-wrap: anywhere; }
+
+/* asked once more, inside the row, before a revoke */
+.mac-confirm { flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 12px; background: var(--panel); }
+.mac-confirm ul { margin: 0; padding-left: 1.3em; }
+
+/* the one-time link: shown, selectable, copied only when asked */
+.mac-pair { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 12px; background: var(--panel); }
+/* 16px, as the form rule has it: smaller, and iOS zooms the page when the owner taps to copy by hand. */
+.form-field textarea.mac-link { font-family: var(--mono); word-break: break-all; }
+.mac-bad { color: var(--stop); }
+
+.mac-who { display: flex; flex-direction: column; gap: 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+.macs { margin-top: 20px; }
+.mac-who .form-field, .mac-who select { min-width: 0; max-width: 100%; }
+.mac-panel .sub { overflow-wrap: anywhere; }
+
+.mac-intro { display: grid; justify-items: start; gap: 10px; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+.mac-intro p { margin: 0; line-height: 1.6; }
+.mac-intro .btn { margin-top: 4px; text-decoration: none; }

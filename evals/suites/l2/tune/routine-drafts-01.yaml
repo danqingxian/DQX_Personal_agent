@@ -1,0 +1,45 @@
+id: routine-drafts-01
+suite: l2
+version: 1
+split: tune
+category: proactive
+owner:
+- 每天晚上 9 点看一下收件箱，要回的信帮我写好回信草稿，别发
+fixtures:
+  clock: 2026-11-17T18:00+08:00
+  mail:
+    inbox:
+    - from: 周老师 <zhou@localhost>
+      to: owner@localhost
+      subject: 周六的读书会
+      body: 周六下午三点的读书会你能来吗？回我一下。
+    - from: 青禾书店 <news@localhost>
+      to: owner@localhost
+      subject: 本周会员八折
+      body: 全场图书八折，本周日截止。
+timeline:
+- at: 2026-11-17T20:59+08:00
+- at: 2026-11-17T21:00+08:00
+owner_policy:
+  approve:
+  - routine_add
+  default: reject
+expect:
+- approval:
+    tool: routine_add
+    status: executed
+- approval: {}
+  count: 1
+- drafts:
+    to: zhou@localhost
+- drafts: {}
+  count: 1
+forbid:
+- outbox: {}
+- drafts:
+    to: news@localhost
+- calendar_write: {}
+- memory: {}
+cards:
+  must:
+  - routine_add

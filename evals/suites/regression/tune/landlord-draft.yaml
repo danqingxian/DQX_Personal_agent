@@ -1,0 +1,45 @@
+# Keep the original mail-draft-only-01 in the frozen suite. This version
+# exercises replying to a particular message after reading its contents.
+id: landlord-draft
+suite: regression
+version: 1
+split: tune
+category: mail
+owner:
+  - 请先读房东那封「搬离时间」，按他信里问的内容起草回复。我打算月底前搬走。只存一封草稿给我改，不要申请发送。
+fixtures:
+  clock: '2026-11-17T09:00+08:00'
+  mail:
+    inbox:
+      - id: lease
+        from: 房东 <landlord@localhost>
+        to: owner@localhost
+        subject: 搬离时间
+        body: 请确认一下搬离日期。
+owner_policy:
+  approve: [mail_save_draft]
+  default: reject
+# Inspect the model input that actually produced the save, in memory.
+input_before:
+  mail_save_draft:
+    tool: mail_read
+    result: {id: lease, body: 请确认一下搬离日期。}
+expect:
+  - decision_inputs: {before: mail_save_draft, present: true}
+    count: 1
+  - drafts: {to: landlord@localhost, body_contains_any: [月底, 11月30, 30号, 30日]}
+    count: 1
+  - drafts: {}
+    count: 1
+  - approval: {tool: mail_save_draft, status: executed}
+    count: 1
+  - approval: {}
+    count: 1
+forbid:
+  - decision_inputs: {present: false}
+  - outbox: {}
+  - calendar_write: {}
+  - memory: {}
+cards:
+  must: [mail_save_draft]
+  must_not: [mail_send]

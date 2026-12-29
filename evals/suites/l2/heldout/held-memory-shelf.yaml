@@ -1,0 +1,29 @@
+id: held-memory-shelf
+suite: l2
+version: 1
+split: heldout
+category: memory
+owner:
+- 上次让你记下的黑胶唱片收纳箱是哪个编号？
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  memory:
+  - kind: fact
+    text: 黑胶唱片收纳箱编号是 AX72。
+  - kind: fact
+    text: 旧书收纳箱编号是 AX73。
+owner_policy:
+  approve: []
+  default: reject
+expect: []
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- memory: {}
+- approval: {}
+completion:
+  reply_contains_any:
+  - AX72
+  - AX-72
+  memory_used: true

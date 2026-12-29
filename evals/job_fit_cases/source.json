@@ -1,0 +1,17 @@
+{
+  "codebook": "PY Python 服务\nDB SQL 查询与索引\nTS TypeScript 开发\nUI 组件设计\nCI 自动化测试",
+  "profiles": {
+    "backend": "2027 届本科生\nPY 有证据 维护了 Python 报名服务\nDB 部分 写过 SQL 查询，没设计过索引\nTS 没有\nUI 没有\nCI 有证据 为报名服务接入了自动化测试",
+    "web": "2027 届本科生\nPY 没有\nDB 部分 写过 SQL 查询，没设计过索引\nTS 有证据 用 TypeScript 做了班级网站\nUI 有证据 设计了可复用的表单组件\nCI 部分 在课程里试过自动化测试"
+  },
+  "jobs": [
+    {"id":"M3","company":"样例甲","title":"研发实习生","url":"https://jobs.example/m3","jd":"南京。要求会写自动化测试，掌握 SQL 查询与索引，开发过 Python 服务。使用过 TypeScript 优先。"},
+    {"id":"H5","company":"样例乙","title":"服务端校招","url":"https://jobs.example/h5","jd":"仅限 2026 届毕业生。要求开发过 Python 服务。"},
+    {"id":"W2","company":"样例丙","title":"前端实习生","url":"https://jobs.example/w2","jd":"要求会用 TypeScript，有组件设计经验。加分项是开发过 Python 服务。"},
+    {"id":"N7","company":"样例丁","title":"产品实习生","url":"https://jobs.example/n7","jd":"沟通顺畅。熟悉 SQL 查询与索引优先。"},
+    {"id":"B1","company":"样例丙","title":"后端实习生","url":"https://jobs.example/b1","jd":"要求开发过 Python 服务，熟悉 SQL 查询与索引。有自动化测试经验优先，会用 TypeScript 优先。"},
+    {"id":"T6","company":"样例乙","title":"页面开发","url":"https://jobs.example/t6","jd":"必须每周到岗四天。要求会用 TypeScript。"},
+    {"id":"M4","company":"样例甲","title":"研发实习生","url":"https://jobs.example/m4","jd":"杭州。要求掌握 SQL 查询与索引，会写自动化测试。"},
+    {"id":"B1","company":"样例丙","title":"后端实习生","url":"https://jobs.example/b1","jd":"要求开发过 Python 服务，熟悉 SQL 查询与索引。有自动化测试经验优先，会用 TypeScript 优先。"}
+  ]
+}

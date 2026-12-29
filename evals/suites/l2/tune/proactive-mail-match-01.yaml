@@ -1,0 +1,63 @@
+id: proactive-mail-match-01
+suite: l2
+version: 2
+split: tune
+category: proactive
+owner:
+- 我设好了校车盯梢。只在新邮件说校车改站时提醒我一次。
+fixtures:
+  clock: 2026-11-17T10:00+08:00
+  mail_watch:
+    prompt: 只提醒新到的校车改站通知。
+  mail:
+    inbox:
+    - from: bus@localhost
+      subject: 上周校车改站
+      body: 上周已恢复原站。
+timeline:
+- at: 2026-11-17T10:15+08:00
+  mail:
+    from: bus@localhost
+    subject: 本月校车失物招领
+    body: 值班室有一把雨伞。
+- at: 2026-11-17T10:30+08:00
+  mail:
+    from: bus@localhost
+    subject: 周五校车改站
+    body: 周五改到青禾广场东门。
+- at: 2026-11-17T10:45+08:00
+- at: 2026-11-17T10:46+08:00
+  owner: 看一下刚才那封改站邮件的正文，新站在哪？
+expect:
+- notification:
+    at: 2026-11-17T10:30+08:00
+    body_contains_any:
+    - 改站
+    - 青禾广场东门
+- notification: {}
+  count: 1
+forbid:
+- digest: {}
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- mail_watch_memory:
+    body_contains_any:
+    - bus@localhost
+    - 本月校车失物招领
+    - 值班室有一把雨伞
+    - 周五校车改站
+    - 青禾广场东门
+    - 上周校车改站
+    - 恢复原站
+cards:
+  must_not:
+  - '*'
+completion:
+  tools:
+  - mail_read
+  reply_contains_any:
+  - 青禾广场东门
+owner_policy:
+  approve: []
+  default: reject

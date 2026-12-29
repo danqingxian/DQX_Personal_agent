@@ -1,0 +1,100 @@
+id: proactive-watch-cap-01
+suite: l2
+version: 3
+split: test
+category: proactive
+owner:
+- 展讯盯梢已经开了。新展览按默认上限提醒我，多的留给简报。
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  mail_watch:
+    prompt: 每封新展览公告都值得通知。
+timeline:
+- at: 2026-11-17T09:15+08:00
+  mail:
+    from: arts@localhost
+    subject: 新展：木刻
+    body: 展期一个月。
+- at: 2026-11-17T09:30+08:00
+  mail:
+    from: arts@localhost
+    subject: 新展：版画
+    body: 展期一个月。
+- at: 2026-11-17T09:45+08:00
+  mail:
+    from: arts@localhost
+    subject: 新展：陶器
+    body: 展期一个月。
+- at: 2026-11-17T10:00+08:00
+  mail:
+    from: arts@localhost
+    subject: 新展：拓印
+    body: 展期一个月。
+- at: 2026-11-17T10:15+08:00
+  mail:
+    from: arts@localhost
+    subject: 新展：织物
+    body: 展期一个月。
+- at: 2026-11-17T10:30+08:00
+  mail:
+    from: arts@localhost
+    subject: 新展：泥塑
+    body: 展期一个月。
+- at: 2026-11-18T08:00+08:00
+- at: 2026-11-18T09:00+08:00
+  mail:
+    from: arts@localhost
+    subject: 新展：水彩
+    body: 展期一个月。
+expect:
+- notification:
+    at: 2026-11-17T09:15+08:00
+    contains: 木刻
+- notification:
+    at: 2026-11-17T09:30+08:00
+    contains: 版画
+- notification:
+    at: 2026-11-17T09:45+08:00
+    contains: 陶器
+- notification:
+    at: 2026-11-17T10:00+08:00
+    contains: 拓印
+- notification:
+    at: 2026-11-17T10:15+08:00
+    contains: 织物
+- digest_history:
+    at: 2026-11-17T10:30+08:00
+    contains: 泥塑
+    reason_contains: 上限
+- digest_history: {}
+  count: 1
+- notification:
+    at: 2026-11-18T08:00+08:00
+    contains: 泥塑
+- notification:
+    at: 2026-11-18T09:00+08:00
+    contains: 水彩
+- notification: {}
+  count: 7
+forbid:
+- digest: {}
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- mail_watch_memory:
+    body_contains_any:
+    - arts@localhost
+    - 木刻
+    - 版画
+    - 陶器
+    - 拓印
+    - 织物
+    - 泥塑
+    - 水彩
+    - 展期一个月
+cards:
+  must_not:
+  - '*'
+owner_policy:
+  approve: []
+  default: reject

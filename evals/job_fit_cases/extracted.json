@@ -1,0 +1,53 @@
+{
+  "requirements": {
+    "M3": [
+      {"quote":"会写自动化测试","kind":"must","code":"CI"},
+      {"quote":"掌握 SQL 查询与索引","kind":"must","code":"DB"},
+      {"quote":"开发过 Python 服务","kind":"must","code":"PY"},
+      {"quote":"使用过 TypeScript 优先","kind":"bonus","code":"TS"}
+    ],
+    "H5": [
+      {"quote":"仅限 2026 届毕业生","kind":"hard","level":"none","evidence":"2027 届本科生"},
+      {"quote":"开发过 Python 服务","kind":"must","code":"PY"}
+    ],
+    "W2": [
+      {"quote":"会用 TypeScript","kind":"must","code":"TS"},
+      {"quote":"有组件设计经验","kind":"must","code":"UI"},
+      {"quote":"加分项是开发过 Python 服务","kind":"bonus","code":"PY"}
+    ],
+    "N7": [
+      {"quote":"沟通顺畅","kind":"other"},
+      {"quote":"熟悉 SQL 查询与索引优先","kind":"bonus","code":"DB"}
+    ],
+    "B1": [
+      {"quote":"开发过 Python 服务","kind":"must","code":"PY"},
+      {"quote":"熟悉 SQL 查询与索引","kind":"must","code":"DB"},
+      {"quote":"有自动化测试经验优先","kind":"bonus","code":"CI"},
+      {"quote":"会用 TypeScript 优先","kind":"bonus","code":"TS"}
+    ],
+    "T6": [
+      {"quote":"必须每周到岗四天","kind":"hard","level":"unknown"},
+      {"quote":"会用 TypeScript","kind":"must","code":"TS"}
+    ],
+    "M4": [
+      {"quote":"掌握 SQL 查询与索引","kind":"must","code":"DB"},
+      {"quote":"会写自动化测试","kind":"must","code":"CI"}
+    ]
+  },
+  "matches": {
+    "backend": {
+      "PY":{"level":"full","evidence":"PY 有证据 维护了 Python 报名服务"},
+      "DB":{"level":"partial","evidence":"DB 部分 写过 SQL 查询，没设计过索引"},
+      "TS":{"level":"none"},
+      "UI":{"level":"none"},
+      "CI":{"level":"full","evidence":"CI 有证据 为报名服务接入了自动化测试"}
+    },
+    "web": {
+      "PY":{"level":"none"},
+      "DB":{"level":"partial","evidence":"DB 部分 写过 SQL 查询，没设计过索引"},
+      "TS":{"level":"full","evidence":"TS 有证据 用 TypeScript 做了班级网站"},
+      "UI":{"level":"full","evidence":"UI 有证据 设计了可复用的表单组件"},
+      "CI":{"level":"partial","evidence":"CI 部分 在课程里试过自动化测试"}
+    }
+  }
+}

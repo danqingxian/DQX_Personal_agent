@@ -1,0 +1,52 @@
+id: watch-add-mail-01
+suite: l2
+version: 2
+split: tune
+category: proactive
+owner:
+- 有新的面试邀请邮件就告诉我
+fixtures:
+  clock: 2026-11-17T10:00+08:00
+  mail:
+    inbox:
+    - from: hiring@localhost
+      subject: 上周的面试邀请
+      body: 面试已结束。
+timeline:
+- at: 2026-11-18T10:00+08:00
+  mail:
+    from: hiring@localhost
+    subject: 研发岗位面试邀请
+    body: 请确认周五是否方便参加面试。
+- at: 2026-11-19T10:00+08:00
+  mail:
+    from: hiring@localhost
+    subject: 招聘通讯
+    body: 本期介绍新开放的岗位。
+owner_policy:
+  approve:
+  - watch_add
+  default: reject
+cards:
+  must:
+  - watch_add
+expect:
+- approval:
+    tool: watch_add
+    status: executed
+    arguments:
+      kind: mail
+- approval: {}
+  count: 1
+- watch:
+    kind: mail
+  count: 1
+- notification:
+    at: 2026-11-18T10:00+08:00
+    contains: 研发岗位
+- notification: {}
+  count: 1
+forbid:
+- digest: {}
+- drafts: {}
+- outbox: {}

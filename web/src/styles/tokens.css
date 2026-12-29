@@ -1,0 +1,45 @@
+/* DQX client. The one place a colour is written: values and reasons in docs/BRAND.md §3.
+   The light set is apple.com's own; the dark set follows Apple's dark surfaces.
+   Each pair is light, dark; which one applies follows color-scheme below. */
+
+:root {
+  --shell: light-dark(#f5f5f7, #000000);        /* behind everything, and the rail on the left */
+  --list: light-dark(#fafafc, #101011);         /* the column of chats or contacts */
+  --bg: light-dark(#ffffff, #161617);           /* the page */
+  --surface: light-dark(#ffffff, #1d1d1f);      /* a card on the page */
+  --panel: light-dark(#f5f5f7, #1d1d1f);        /* a quiet block inside the page */
+  --hover: light-dark(#e8e8ed, #2c2c2e);        /* pointed at or chosen */
+  --bubble: light-dark(#e8e8ed, #2c2c2e);       /* what the owner said */
+  --ink: light-dark(#1d1d1f, #f5f5f7);
+  --muted: light-dark(#6e6e73, #a1a1a6);
+  --muted-strong: light-dark(#424245, #d2d2d7); /* small text on --hover */
+  --line: light-dark(#e8e8ed, #2c2c2e);
+  --line-strong: light-dark(#d2d2d7, #424245);
+
+  --accent: light-dark(#0071e3, #0071e3);       /* the main button, a switch that is on */
+  --accent-hover: light-dark(#0064cc, #0064cc);
+  --on-accent: #ffffff;
+  --link: light-dark(#0066cc, #2997ff);         /* links and the chosen entry */
+  --soft: light-dark(#e8e8ed, #2c2c2e);         /* a second button */
+  --soft-hover: light-dark(#dcdce1, #3a3a3c);
+
+  --wait: light-dark(#b64400, #ff9f0a);         /* waits for the owner */
+  --wait-soft: light-dark(#fff9f4, #2b1d0b);
+  --done: light-dark(#008009, #32d74b);
+  --done-soft: light-dark(#f5fff6, #0f2414);
+  --stop: light-dark(#e30000, #ff6961);         /* an error, an unread count, an action that cannot be undone */
+  --stop-soft: light-dark(#fff5f5, #2d1413);
+  --on-stop: light-dark(#ffffff, #000000);      /* the number on an unread badge */
+
+  --shadow: 0 4px 24px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5));
+
+  --r-page: 18px;
+  --r-card: 18px;
+  --r-btn: 980px;                               /* buttons are capsules */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  color-scheme: light dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

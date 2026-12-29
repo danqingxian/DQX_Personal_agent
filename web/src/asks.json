@@ -1,0 +1,19 @@
+{
+  "mail_send": "发信",
+  "send_email": "发信",
+  "track_reply": "盯回信",
+  "revise_reply": "盯回信",
+  "calendar_create": "改日历",
+  "calendar_update": "改日历",
+  "calendar_delete": "改日历",
+  "browser_click": "在网页上操作",
+  "browser_type": "在网页上操作",
+  "browser_select": "在网页上操作",
+  "browser_steps": "在网页上操作",
+  "browser_scroll": "",
+  "browser_screenshot": "",
+  "schedule": "定时做事",
+  "watch_add": "盯变化",
+  "shell": "跑命令",
+  "python": "跑命令"
+}

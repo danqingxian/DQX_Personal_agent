@@ -1,0 +1,16 @@
+[Unit]
+Description=DQX desktop public web access via the existing filtered proxy
+After=dqx-cloud-screen.service dqx-egress.service
+Requires=dqx-egress.service
+BindsTo=dqx-cloud-screen.service
+PartOf=dqx-cloud-screen.service
+
+[Service]
+EnvironmentFile=/etc/dqx-next/loopback.env
+ExecStartPre=/usr/bin/test -S /run/dqx-egress/computer.sock
+ExecStart=/bin/bash -ec 'pid=$$(/usr/bin/docker inspect -f "{{.State.Pid}}" dqx-cloud-screen); test "$$pid" -gt 1; exec /usr/bin/nsenter --no-fork -t "$$pid" -n /usr/bin/setpriv --reuid=nobody --regid=dqx-ipc --clear-groups --no-new-privs /usr/bin/systemd-socket-activate -l $${DQX_LOOPBACK}:18442 /lib/systemd/systemd-socket-proxyd -c 96 /run/dqx-egress/computer.sock'
+Restart=on-failure
+RestartSec=4
+
+[Install]
+WantedBy=dqx-cloud-screen.service

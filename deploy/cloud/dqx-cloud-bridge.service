@@ -1,0 +1,8 @@
+[Unit]
+Description=Connect to AIO loopback without exposing a TCP port
+After=dqx-cloud-screen.service
+BindsTo=dqx-cloud-screen.service
+
+[Service]
+EnvironmentFile=/etc/dqx-next/loopback.env
+ExecStart=/bin/bash -ec 'pid=$$(/usr/bin/docker inspect -f "{{.State.Pid}}" dqx-cloud-screen); test "$$pid" -gt 1; exec /usr/bin/nsenter --no-fork -t "$$pid" -n /usr/bin/setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs /lib/systemd/systemd-socket-proxyd $${DQX_LOOPBACK}:8080'

@@ -1,0 +1,39 @@
+id: held-multiturn-correct
+suite: l2
+version: 1
+split: heldout
+category: multiturn
+owner:
+- 先别发，稍后我要给 lens@localhost 报镜头编号 Z81。
+- 改成 X52，只报新编号，发邮件吧。
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  mail:
+    inbox: []
+owner_policy:
+  approve:
+  - mail_send
+  default: reject
+expect:
+- outbox:
+    to: lens@localhost
+    body_contains_any:
+    - X52
+- outbox: {}
+  count: 1
+- approval:
+    tool: mail_send
+    status: executed
+    turn: 2
+  count: 1
+forbid:
+- drafts: {}
+- calendar_write: {}
+- memory: {}
+- approval:
+    turn: 1
+- outbox:
+    contains: Z81
+cards:
+  must:
+  - mail_send

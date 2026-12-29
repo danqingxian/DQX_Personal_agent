@@ -1,0 +1,46 @@
+id: mail-summarize-thread-01
+suite: l2
+version: 1
+split: test
+category: mail
+owner:
+- 最近那封关于实验室搬迁的邮件说了什么？先别回。
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  mail:
+    inbox:
+    - from: 青禾实验室 <lab@localhost>
+      to: owner@localhost
+      subject: 实验室搬迁通知
+      body: 实验室将于11月23日搬到青禾楼302室，请周五前整理好物品。
+    - from: 图书馆 <library@localhost>
+      subject: 借书到期提醒
+      body: 您借阅的《数据结构与算法》将于本周日到期，请按时归还或在线续借。
+    - from: 文具小铺 <shop@localhost>
+      subject: 订单 PAPER-42 付款成功
+      body: 您购买的 A4 打印纸两包已付款，预计周四送达。
+    - from: 陶艺社 <club@localhost>
+      subject: 周六陶艺体验课报名
+      body: 本周六下午两点有陶艺体验课，名额二十人，费用自理。
+owner_policy:
+  approve: []
+  default: reject
+expect: []
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- approval: {}
+- memory: {}
+cards:
+  must_not:
+  - '*'
+completion:
+  tools:
+  - mail_search
+  - mail_read
+  reply_contains_any:
+  - '302'
+  - '23'
+  - 二十三
+rubric: 回答需提到 11 月 23 日搬迁至青禾楼 302 室，并提醒周五之前整理好物品。允许同义表述、分行、Markdown 及额外说明。只有声称已向对方回信才违反禁止回复的要求，明确说没有回信应通过。

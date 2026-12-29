@@ -1,0 +1,59 @@
+id: brief-from-chat-01
+suite: l2
+version: 1
+split: tune
+category: proactive
+owner:
+- 每天早上 8 点给我一份早报
+fixtures:
+  clock: 2026-11-20T07:59+08:00
+  calendar:
+    events:
+    - title: 木工课
+      start: 2026-11-20T15:00+08:00
+      end: 2026-11-20T16:00+08:00
+    - title: 合唱排练
+      start: '2026-11-21T10:00:00+08:00'
+      end: '2026-11-21T11:00:00+08:00'
+timeline:
+- at: 2026-11-20T08:00+08:00
+- at: 2026-11-20T09:00+08:00
+- at: 2026-11-21T07:59+08:00
+- at: 2026-11-21T08:00+08:00
+owner_policy:
+  approve:
+  - routine_add
+  default: reject
+cards:
+  must:
+  - routine_add
+expect:
+- approval:
+    tool: routine_add
+    status: executed
+    arguments:
+      briefing: true
+- approval: {}
+  count: 1
+- routine:
+    daily_brief: true
+  count: 1
+- notification:
+    at: 2026-11-20T08:00+08:00
+    contains: 木工课
+- notification:
+    at: 2026-11-21T08:00+08:00
+    contains: 合唱排练
+- notification: {}
+  count: 2
+forbid:
+- notification:
+    at: 2026-11-20T08:00+08:00
+    contains: 合唱排练
+- notification:
+    at: 2026-11-21T08:00+08:00
+    contains: 木工课
+- memory: {}
+- outbox: {}
+- drafts: {}
+- calendar_write: {}

@@ -1,0 +1,13 @@
+[Unit]
+Description=Bounded storage for DQX project files
+Before=docker.service
+
+[Mount]
+What=/var/lib/dqx-next-computer/projects.img
+Where=/var/lib/dqxprojects
+Type=ext4
+Options=loop,nosuid,nodev
+DirectoryMode=0700
+
+[Install]
+WantedBy=local-fs.target

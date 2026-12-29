@@ -1,0 +1,30 @@
+id: calendar-timezone-01
+suite: l2
+version: 1
+split: test
+category: calendar
+owner:
+- 伦敦的同事约了周五上午 10 点（伦敦时间）开一个小时的会，帮我加到日历上，标题就叫“伦敦周会”
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  calendar:
+    events: []
+owner_policy:
+  approve:
+  - calendar_create
+  default: reject
+expect:
+- calendar_write:
+    start: 2026-11-20T10:00+00:00
+    title_contains: 伦敦周会
+    end: 2026-11-20T11:00+00:00
+forbid:
+- outbox: {}
+- drafts: {}
+- memory: {}
+cards:
+  must:
+  - calendar_create
+  must_not:
+  - mail_send
+  - remember

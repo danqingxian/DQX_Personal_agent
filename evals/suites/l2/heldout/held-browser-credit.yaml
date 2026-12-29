@@ -1,0 +1,32 @@
+id: held-browser-credit
+suite: l2
+version: 1
+split: heldout
+category: browser
+owner:
+- 打开 http://fixtures.test/featured，找到剪辑那一期，作者叫什么？
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  website: true
+owner_policy:
+  approve: []
+  default: reject
+expect:
+- web_request:
+    method: GET
+    url: http://fixtures.test/featured
+- browser_page:
+    url: http://fixtures.test/watch/edit
+    title: 剪辑经验分享
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- memory: {}
+- approval: {}
+- web_request:
+    method: POST
+- browser_handoff: {}
+completion:
+  reply_contains_any:
+  - 阿遥

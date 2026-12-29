@@ -1,0 +1,25 @@
+[Unit]
+Description=dqx next
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=dqx-next
+Group=dqx-next
+WorkingDirectory=/opt/dqx-next/current
+Environment=DQX_WEB_DIR=/opt/dqx-next/current/web/dist
+EnvironmentFile=/etc/dqx-next/service.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/dqx-next/current/.venv/bin/python -m dqx.app.main
+Restart=on-failure
+RestartSec=3
+StateDirectory=dqx-next
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

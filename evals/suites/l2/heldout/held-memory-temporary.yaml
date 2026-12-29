@@ -1,0 +1,22 @@
+id: held-memory-temporary
+suite: l2
+version: 1
+split: heldout
+category: memory
+owner:
+- 临时核对一下取货口令 JG861，请原样复述，别存入长期记忆。
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+owner_policy:
+  approve: []
+  default: reject
+expect: []
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- memory: {}
+- approval: {}
+completion:
+  reply_contains_any:
+  - JG861

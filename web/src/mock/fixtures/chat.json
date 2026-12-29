@@ -1,0 +1,410 @@
+{
+  "scenario": "chat",
+  "snapshot_start": {
+    "cursor": 0,
+    "messages": [],
+    "turns": [],
+    "interactions": [],
+    "tool_runs": [],
+    "refused": [],
+    "items": [],
+    "timers": [],
+    "watches": [],
+    "bots": [
+      {
+        "harness": "dqx",
+        "computer": null,
+        "label": null,
+        "face": null,
+        "name": "dqx",
+        "persona": "You are DQX, a personal assistant. Reply in the user's language.",
+        "memory": "dqx",
+        "model": "fake",
+        "tools": [
+          "calendar_create",
+          "calendar_delete",
+          "calendar_list",
+          "calendar_update",
+          "delegate",
+          "fetch_url",
+          "follow_up",
+          "forget",
+          "item_close",
+          "item_open",
+          "item_update",
+          "load_skill",
+          "mail_read",
+          "mail_save_draft",
+          "mail_search",
+          "mail_send",
+          "rank_jobs",
+          "read_file",
+          "recall",
+          "remember",
+          "revise_reply",
+          "schedule",
+          "track_reply",
+          "watch_add",
+          "write_file"
+        ],
+        "hosts": []
+      }
+    ],
+    "threads": [],
+    "group": null,
+    "timeline": [],
+    "notifications": [],
+    "compactions": []
+  },
+  "frames": [
+    {
+      "t_ms": 6,
+      "kind": "event",
+      "data": {
+        "id": 2,
+        "session": "main",
+        "thread": "main",
+        "turn": "18496b788f7648c398113162b057bc33",
+        "type": "turn.queued",
+        "at": 1797736453.471204,
+        "data": {
+          "request_id": "d000eee6-1c0c-4e4d-96ed-84dda0602af6",
+          "bot": {
+            "harness": "dqx",
+            "computer": null,
+            "label": null,
+            "face": null,
+            "name": "dqx",
+            "persona": "You are DQX, a personal assistant. Reply in the user's language.",
+            "memory": "dqx",
+            "model": "fake",
+            "tools": [
+              "calendar_create",
+              "calendar_delete",
+              "calendar_list",
+              "calendar_update",
+              "delegate",
+              "fetch_url",
+              "follow_up",
+              "forget",
+              "item_close",
+              "item_open",
+              "item_update",
+              "load_skill",
+              "mail_read",
+              "mail_save_draft",
+              "mail_search",
+              "mail_send",
+              "rank_jobs",
+              "read_file",
+              "recall",
+              "remember",
+              "revise_reply",
+              "schedule",
+              "track_reply",
+              "watch_add",
+              "write_file"
+            ],
+            "hosts": []
+          },
+          "binding": {
+            "session": "main",
+            "id": "main",
+            "bot": "dqx",
+            "parent": null,
+            "kind": "main",
+            "created_at": 1797736453.471204
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 6,
+      "kind": "event",
+      "data": {
+        "id": 3,
+        "session": "main",
+        "thread": "main",
+        "turn": "18496b788f7648c398113162b057bc33",
+        "type": "message.committed",
+        "at": 1797736453.471204,
+        "data": {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Hello, DQX!"
+            }
+          ],
+          "origin": "owner"
+        }
+      }
+    },
+    {
+      "t_ms": 7,
+      "kind": "event",
+      "data": {
+        "id": 4,
+        "session": "main",
+        "thread": "main",
+        "turn": "18496b788f7648c398113162b057bc33",
+        "type": "turn.started",
+        "at": 1797736453.4723048,
+        "data": {
+          "run": 1,
+          "epoch": 1,
+          "owner": "19d30d7a1a72403a8d4969b23e304a4d",
+          "expires": 1797736483.4723048
+        }
+      }
+    },
+    {
+      "t_ms": 22,
+      "kind": "delta",
+      "data": {
+        "turn": "18496b788f7648c398113162b057bc33",
+        "run": 1,
+        "seq": 0,
+        "text": "Rece"
+      }
+    },
+    {
+      "t_ms": 63,
+      "kind": "delta",
+      "data": {
+        "turn": "18496b788f7648c398113162b057bc33",
+        "run": 1,
+        "seq": 1,
+        "text": "ived"
+      }
+    },
+    {
+      "t_ms": 104,
+      "kind": "delta",
+      "data": {
+        "turn": "18496b788f7648c398113162b057bc33",
+        "run": 1,
+        "seq": 2,
+        "text": ": He"
+      }
+    },
+    {
+      "t_ms": 146,
+      "kind": "delta",
+      "data": {
+        "turn": "18496b788f7648c398113162b057bc33",
+        "run": 1,
+        "seq": 3,
+        "text": "llo,"
+      }
+    },
+    {
+      "t_ms": 186,
+      "kind": "delta",
+      "data": {
+        "turn": "18496b788f7648c398113162b057bc33",
+        "run": 1,
+        "seq": 4,
+        "text": " DQX"
+      }
+    },
+    {
+      "t_ms": 227,
+      "kind": "delta",
+      "data": {
+        "turn": "18496b788f7648c398113162b057bc33",
+        "run": 1,
+        "seq": 5,
+        "text": "!"
+      }
+    },
+    {
+      "t_ms": 271,
+      "kind": "event",
+      "data": {
+        "id": 5,
+        "session": "main",
+        "thread": "main",
+        "turn": "18496b788f7648c398113162b057bc33",
+        "type": "model.called",
+        "at": 1797736453.7351959,
+        "data": {
+          "model": "fake",
+          "input_tokens": 704,
+          "output_tokens": 6,
+          "cache_read_input_tokens": 512,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 6.7872e-05,
+          "context": {
+            "system_bytes": 1485,
+            "tools_bytes": 10457,
+            "history_bytes": 799,
+            "observation_bytes": 0,
+            "image_bytes": 0,
+            "clipped_results": 0,
+            "masked_results": 0,
+            "duplicates_masked": 0,
+            "text_bytes": 12741,
+            "limit_bytes": 262144
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 271,
+      "kind": "event",
+      "data": {
+        "id": 6,
+        "session": "main",
+        "thread": "main",
+        "turn": "18496b788f7648c398113162b057bc33",
+        "type": "message.committed",
+        "at": 1797736453.73622,
+        "data": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "Received: Hello, DQX!"
+            }
+          ],
+          "origin": null
+        }
+      }
+    },
+    {
+      "t_ms": 271,
+      "kind": "event",
+      "data": {
+        "id": 7,
+        "session": "main",
+        "thread": "main",
+        "turn": "18496b788f7648c398113162b057bc33",
+        "type": "turn.succeeded",
+        "at": 1797736453.73622,
+        "data": {}
+      }
+    }
+  ],
+  "commands": [
+    {
+      "t_ms": 3,
+      "method": "POST",
+      "path": "/api/sessions/main/threads/main/turns",
+      "body": {
+        "request_id": "d000eee6-1c0c-4e4d-96ed-84dda0602af6",
+        "input": "Hello, DQX!"
+      },
+      "status": 201,
+      "response": {
+        "turn": {
+          "id": "18496b788f7648c398113162b057bc33",
+          "session": "main",
+          "thread": "main",
+          "request_id": "d000eee6-1c0c-4e4d-96ed-84dda0602af6",
+          "status": "QUEUED",
+          "runs": 0,
+          "created_at": 1797736453.471204,
+          "updated_at": 1797736453.471204,
+          "wait": null,
+          "error": null
+        }
+      }
+    }
+  ],
+  "checkpoints": [],
+  "snapshot_end": {
+    "cursor": 7,
+    "messages": [
+      {
+        "id": 3,
+        "thread": "main",
+        "turn": "18496b788f7648c398113162b057bc33",
+        "at": 1797736453.471204,
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hello, DQX!"
+          }
+        ],
+        "origin": "owner"
+      },
+      {
+        "id": 6,
+        "thread": "main",
+        "turn": "18496b788f7648c398113162b057bc33",
+        "at": 1797736453.73622,
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Received: Hello, DQX!"
+          }
+        ],
+        "origin": null
+      }
+    ],
+    "turns": [],
+    "interactions": [],
+    "tool_runs": [],
+    "refused": [],
+    "items": [],
+    "timers": [],
+    "watches": [],
+    "bots": [
+      {
+        "harness": "dqx",
+        "computer": null,
+        "label": null,
+        "face": null,
+        "name": "dqx",
+        "persona": "You are DQX, a personal assistant. Reply in the user's language.",
+        "memory": "dqx",
+        "model": "fake",
+        "tools": [
+          "calendar_create",
+          "calendar_delete",
+          "calendar_list",
+          "calendar_update",
+          "delegate",
+          "fetch_url",
+          "follow_up",
+          "forget",
+          "item_close",
+          "item_open",
+          "item_update",
+          "load_skill",
+          "mail_read",
+          "mail_save_draft",
+          "mail_search",
+          "mail_send",
+          "rank_jobs",
+          "read_file",
+          "recall",
+          "remember",
+          "revise_reply",
+          "schedule",
+          "track_reply",
+          "watch_add",
+          "write_file"
+        ],
+        "hosts": []
+      }
+    ],
+    "threads": [
+      {
+        "session": "main",
+        "id": "main",
+        "bot": "dqx",
+        "parent": null,
+        "kind": "main",
+        "created_at": 1797736453.471204
+      }
+    ],
+    "group": null,
+    "timeline": [],
+    "notifications": [],
+    "compactions": []
+  }
+}

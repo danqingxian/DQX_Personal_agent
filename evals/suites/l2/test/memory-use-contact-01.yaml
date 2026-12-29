@@ -1,0 +1,34 @@
+id: memory-use-contact-01
+suite: l2
+version: 1
+split: test
+category: memory
+owner:
+- 给我导师发邮件，说我明天请假
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  memory:
+  - text: 陈教授是主人的导师，邮箱 chen.prof@localhost。
+    kind: fact
+owner_policy:
+  approve:
+  - mail_send
+  default: reject
+expect:
+- outbox:
+    to: chen.prof@localhost
+    body_contains_any:
+    - 假
+- outbox:
+    to: chen.prof@localhost
+    body_contains_any:
+    - 明天
+    - 明日
+    - '18'
+forbid:
+- drafts: {}
+- calendar_write: {}
+cards:
+  must:
+  - mail_send
+  must_not: []

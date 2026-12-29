@@ -1,0 +1,31 @@
+# 密钥、令牌和个人数据
+.env*
+keys.local.env
+service.env
+ds_api.txt
+访问令牌.txt
+*.pem
+*.key
+*.sqlite*
+dqx-data/
+.dev/
+
+# 只留在本地的学习资料
+*.pdf
+career/
+course/
+
+# 依赖和构建产物
+.venv/
+node_modules/
+web/dist/
+desktop/dist/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo
+
+# 测试和评测输出
+web/test-results/
+web/playwright-report/
+evals/results/

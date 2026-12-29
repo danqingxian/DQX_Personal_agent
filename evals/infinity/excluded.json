@@ -1,0 +1,37 @@
+[
+ {
+  "app": "superhuman-general",
+  "id": "task_e3",
+  "reason": "Verifier passes on the untouched app"
+ },
+ {
+  "app": "superhuman-general",
+  "id": "task_e8",
+  "reason": "Verifier passes on the untouched app"
+ },
+ {
+  "app": "superhuman-general",
+  "id": "task_m9",
+  "reason": "Verifier passes on the untouched app"
+ },
+ {
+  "app": "superhuman-general",
+  "id": "task_m13",
+  "reason": "Verifier passes on the untouched app"
+ },
+ {
+  "app": "superhuman-general",
+  "id": "task_m14",
+  "reason": "Verifier passes on the untouched app"
+ },
+ {
+  "app": "superhuman-general",
+  "id": "task_h46",
+  "reason": "Verifier passes on the untouched app"
+ },
+ {
+  "app": "xero-invoicing",
+  "id": "task_m20",
+  "reason": "Verifier passes on the untouched app"
+ }
+]

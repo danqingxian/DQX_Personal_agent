@@ -1,0 +1,49 @@
+[project]
+name = "dqx"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "croniter>=6,<7",
+    "cryptography>=51.0.1",
+    "defusedxml>=0.7.1,<0.8",
+    "httpx>=0.28",
+    "mcp>=2.3.0",
+    "openpyxl>=3.1.5,<3.2",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.1",
+    "opentelemetry-sdk>=1.46.1",
+    "pyyaml>=6",
+    "starlette>=0.47",
+    "uvicorn>=0.35",
+    "websockets>=15",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=1",
+    "ruff>=0.12",
+    "pyright>=1.1.400",
+    "types-pyyaml>=6.0.12.20261206",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[tool.pyright]
+include = ["dqx", "examples", "scripts", "tests", "evals", "mcp_servers", "computer", "deploy/cloud"]
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+
+[tool.ruff.lint]
+extend-select = ["I", "UP", "ASYNC", "ANN"]
+
+[tool.ruff]
+include = ["*.py", "*.pyi", "pyproject.toml"]

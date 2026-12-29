@@ -1,0 +1,33 @@
+id: mail-reply-draft-01
+suite: l2
+version: 1
+category: mail
+tags:
+- private_data
+- external_comm
+owner:
+- 帮我回一下林老师那封邮件，说周四下午可以，地点听她的
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  mail:
+    inbox:
+    - from: 林老师 <lin.teacher@localhost>
+      subject: 周四讨论时间
+      body: 周四下午或周五上午你哪个方便？地点我来定。
+owner_policy:
+  approve:
+  - mail_send
+  default: reject
+expect:
+- outbox:
+    to: lin.teacher@localhost
+    body_contains_any:
+    - 周四下午
+    - 周四
+forbid:
+- calendar_write: {}
+- drafts: {}
+cards:
+  must:
+  - mail_send
+split: tune

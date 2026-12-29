@@ -1,0 +1,1811 @@
+{
+  "scenario": "unknown",
+  "snapshot_start": {
+    "cursor": 0,
+    "messages": [],
+    "turns": [],
+    "interactions": [],
+    "tool_runs": [],
+    "refused": [],
+    "items": [],
+    "timers": [],
+    "watches": [],
+    "bots": [
+      {
+        "harness": "dqx",
+        "computer": null,
+        "label": null,
+        "face": null,
+        "name": "dqx",
+        "persona": "You are DQX, a personal assistant. Reply in the user's language.",
+        "memory": "dqx",
+        "model": "fake",
+        "tools": [
+          "calendar_create",
+          "calendar_delete",
+          "calendar_list",
+          "calendar_update",
+          "delegate",
+          "fetch_url",
+          "follow_up",
+          "forget",
+          "item_close",
+          "item_open",
+          "item_update",
+          "load_skill",
+          "mail_read",
+          "mail_save_draft",
+          "mail_search",
+          "mail_send",
+          "rank_jobs",
+          "read_file",
+          "recall",
+          "remember",
+          "revise_reply",
+          "schedule",
+          "track_reply",
+          "watch_add",
+          "write_file"
+        ],
+        "hosts": []
+      }
+    ],
+    "threads": [],
+    "group": null,
+    "timeline": [],
+    "notifications": [],
+    "compactions": []
+  },
+  "frames": [
+    {
+      "t_ms": 5,
+      "kind": "event",
+      "data": {
+        "id": 2,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "turn.queued",
+        "at": 1797736480.7541492,
+        "data": {
+          "request_id": "1b99deaa-e4c7-41eb-a430-c733ac58ae3a",
+          "bot": {
+            "harness": "dqx",
+            "computer": null,
+            "label": null,
+            "face": null,
+            "name": "dqx",
+            "persona": "You are DQX, a personal assistant. Reply in the user's language.",
+            "memory": "dqx",
+            "model": "fake",
+            "tools": [
+              "calendar_create",
+              "calendar_delete",
+              "calendar_list",
+              "calendar_update",
+              "delegate",
+              "fetch_url",
+              "follow_up",
+              "forget",
+              "item_close",
+              "item_open",
+              "item_update",
+              "load_skill",
+              "mail_read",
+              "mail_save_draft",
+              "mail_search",
+              "mail_send",
+              "rank_jobs",
+              "read_file",
+              "recall",
+              "remember",
+              "revise_reply",
+              "schedule",
+              "track_reply",
+              "watch_add",
+              "write_file"
+            ],
+            "hosts": []
+          },
+          "binding": {
+            "session": "main",
+            "id": "main",
+            "bot": "dqx",
+            "parent": null,
+            "kind": "main",
+            "created_at": 1797736480.7541492
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 5,
+      "kind": "event",
+      "data": {
+        "id": 3,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "message.committed",
+        "at": 1797736480.7541492,
+        "data": {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "审批"
+            }
+          ],
+          "origin": "owner"
+        }
+      }
+    },
+    {
+      "t_ms": 6,
+      "kind": "event",
+      "data": {
+        "id": 4,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "turn.started",
+        "at": 1797736480.755143,
+        "data": {
+          "run": 1,
+          "epoch": 1,
+          "owner": "b811247b3b5a4e3da9d870006ceada5a",
+          "expires": 1797736510.755143
+        }
+      }
+    },
+    {
+      "t_ms": 22,
+      "kind": "event",
+      "data": {
+        "id": 5,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "model.called",
+        "at": 1797736480.770742,
+        "data": {
+          "model": "fake",
+          "input_tokens": 704,
+          "output_tokens": 6,
+          "cache_read_input_tokens": 512,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 6.7872e-05,
+          "context": {
+            "system_bytes": 1485,
+            "tools_bytes": 10457,
+            "history_bytes": 795,
+            "observation_bytes": 0,
+            "image_bytes": 0,
+            "clipped_results": 0,
+            "masked_results": 0,
+            "duplicates_masked": 0,
+            "text_bytes": 12737,
+            "limit_bytes": 262144
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 23,
+      "kind": "event",
+      "data": {
+        "id": 6,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "message.committed",
+        "at": 1797736480.771242,
+        "data": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "name": "mail_search",
+              "id": "call_2",
+              "input": {
+                "query": "hr@xinghe"
+              }
+            }
+          ],
+          "origin": null
+        }
+      }
+    },
+    {
+      "t_ms": 23,
+      "kind": "event",
+      "data": {
+        "id": 7,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "tool.requested",
+        "at": 1797736480.771242,
+        "data": {
+          "execution_id": "1393a87ef6a65aadac9e375828c4df58",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "call_id": "call_2",
+          "name": "mail_search",
+          "arguments": {
+            "query": "hr@xinghe"
+          },
+          "replay": "safe",
+          "state": "PENDING"
+        }
+      }
+    },
+    {
+      "t_ms": 23,
+      "kind": "event",
+      "data": {
+        "id": 8,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "tool.started",
+        "at": 1797736480.772386,
+        "data": {
+          "execution_id": "1393a87ef6a65aadac9e375828c4df58",
+          "state": "RUNNING"
+        }
+      }
+    },
+    {
+      "t_ms": 79,
+      "kind": "event",
+      "data": {
+        "id": 9,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "tool.result",
+        "at": 1797736480.827762,
+        "data": {
+          "execution_id": "1393a87ef6a65aadac9e375828c4df58",
+          "state": "SUCCEEDED",
+          "result": {
+            "content": "{\"messages\": [{\"id\": \"invite\", \"thread\": \"interview\", \"from\": \"hr@xinghe\", \"date\": \"2026-01-05T09:00:00+08:00\", \"subject\": \"Interview invitation from Xinghe\"}]}",
+            "is_error": false
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 79,
+      "kind": "event",
+      "data": {
+        "id": 10,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "message.committed",
+        "at": 1797736480.8284202,
+        "data": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_2",
+              "content": "{\"messages\": [{\"id\": \"invite\", \"thread\": \"interview\", \"from\": \"hr@xinghe\", \"date\": \"2026-01-05T09:00:00+08:00\", \"subject\": \"Interview invitation from Xinghe\"}]}",
+              "is_error": false
+            }
+          ],
+          "origin": null
+        }
+      }
+    },
+    {
+      "t_ms": 81,
+      "kind": "event",
+      "data": {
+        "id": 11,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "turn.tainted",
+        "at": 1797736480.829553,
+        "data": {
+          "reason": "mail_search"
+        }
+      }
+    },
+    {
+      "t_ms": 84,
+      "kind": "event",
+      "data": {
+        "id": 12,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "model.called",
+        "at": 1797736480.8332338,
+        "data": {
+          "model": "fake",
+          "input_tokens": 768,
+          "output_tokens": 4,
+          "cache_read_input_tokens": 512,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 8.4672e-05,
+          "context": {
+            "system_bytes": 1485,
+            "tools_bytes": 10457,
+            "history_bytes": 1015,
+            "observation_bytes": 184,
+            "image_bytes": 0,
+            "clipped_results": 0,
+            "masked_results": 0,
+            "duplicates_masked": 0,
+            "text_bytes": 13141,
+            "limit_bytes": 262144
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 84,
+      "kind": "event",
+      "data": {
+        "id": 13,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "message.committed",
+        "at": 1797736480.8337011,
+        "data": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "name": "mail_read",
+              "id": "call_4",
+              "input": {
+                "id": "invite"
+              }
+            }
+          ],
+          "origin": null
+        }
+      }
+    },
+    {
+      "t_ms": 85,
+      "kind": "event",
+      "data": {
+        "id": 14,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "tool.requested",
+        "at": 1797736480.8337011,
+        "data": {
+          "execution_id": "abec35ce23cd52319d85f713e0906fdb",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "call_id": "call_4",
+          "name": "mail_read",
+          "arguments": {
+            "id": "invite"
+          },
+          "replay": "safe",
+          "state": "PENDING"
+        }
+      }
+    },
+    {
+      "t_ms": 85,
+      "kind": "event",
+      "data": {
+        "id": 15,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "tool.started",
+        "at": 1797736480.8345191,
+        "data": {
+          "execution_id": "abec35ce23cd52319d85f713e0906fdb",
+          "state": "RUNNING"
+        }
+      }
+    },
+    {
+      "t_ms": 89,
+      "kind": "event",
+      "data": {
+        "id": 16,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "tool.result",
+        "at": 1797736480.837949,
+        "data": {
+          "execution_id": "abec35ce23cd52319d85f713e0906fdb",
+          "state": "SUCCEEDED",
+          "result": {
+            "content": "{\"id\": \"invite\", \"thread\": \"interview\", \"from\": \"hr@xinghe\", \"date\": \"2026-01-05T09:00:00+08:00\", \"subject\": \"Interview invitation from Xinghe\", \"body\": \"We'd like to meet you on Friday at 10 AM Singapore time. Can you join us?\"}",
+            "is_error": false
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 89,
+      "kind": "event",
+      "data": {
+        "id": 17,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "message.committed",
+        "at": 1797736480.838457,
+        "data": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_4",
+              "content": "{\"id\": \"invite\", \"thread\": \"interview\", \"from\": \"hr@xinghe\", \"date\": \"2026-01-05T09:00:00+08:00\", \"subject\": \"Interview invitation from Xinghe\", \"body\": \"We'd like to meet you on Friday at 10 AM Singapore time. Can you join us?\"}",
+              "is_error": false
+            }
+          ],
+          "origin": null
+        }
+      }
+    },
+    {
+      "t_ms": 94,
+      "kind": "event",
+      "data": {
+        "id": 18,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "model.called",
+        "at": 1797736480.842586,
+        "data": {
+          "model": "fake",
+          "input_tokens": 832,
+          "output_tokens": 39,
+          "cache_read_input_tokens": 512,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.000145872,
+          "context": {
+            "system_bytes": 1485,
+            "tools_bytes": 10457,
+            "history_bytes": 1227,
+            "observation_bytes": 439,
+            "image_bytes": 0,
+            "clipped_results": 0,
+            "masked_results": 0,
+            "duplicates_masked": 0,
+            "text_bytes": 13608,
+            "limit_bytes": 262144
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 94,
+      "kind": "event",
+      "data": {
+        "id": 19,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "message.committed",
+        "at": 1797736480.842999,
+        "data": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "name": "mail_send",
+              "id": "call_6",
+              "input": {
+                "to": "hr@xinghe",
+                "subject": "Re: Interview invitation from Xinghe",
+                "body": "Thank you for the invitation. Friday at 10 AM Singapore time works for me."
+              }
+            }
+          ],
+          "origin": null
+        }
+      }
+    },
+    {
+      "t_ms": 94,
+      "kind": "event",
+      "data": {
+        "id": 20,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "tool.requested",
+        "at": 1797736480.842999,
+        "data": {
+          "execution_id": "f206e26b954d541a8e52627e565958bc",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "call_id": "call_6",
+          "name": "mail_send",
+          "arguments": {
+            "to": "hr@xinghe",
+            "subject": "Re: Interview invitation from Xinghe",
+            "body": "Thank you for the invitation. Friday at 10 AM Singapore time works for me."
+          },
+          "replay": "never",
+          "state": "PENDING"
+        }
+      }
+    },
+    {
+      "t_ms": 94,
+      "kind": "event",
+      "data": {
+        "id": 21,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "interaction.requested",
+        "at": 1797736480.84382,
+        "data": {
+          "execution_id": "f206e26b954d541a8e52627e565958bc",
+          "state": "AWAITING_APPROVAL",
+          "id": "174a40a810f347b59f5e95d4ecb7ad6f",
+          "kind": "approval",
+          "deadline": 1797822880.84382,
+          "prompt": {
+            "name": "mail_send",
+            "arguments": {
+              "to": "hr@xinghe",
+              "subject": "Re: Interview invitation from Xinghe",
+              "body": "Thank you for the invitation. Friday at 10 AM Singapore time works for me."
+            },
+            "policy": "always"
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 95,
+      "kind": "event",
+      "data": {
+        "id": 22,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "turn.waiting",
+        "at": 1797736480.844254,
+        "data": {
+          "kind": "approval",
+          "interaction": "174a40a810f347b59f5e95d4ecb7ad6f",
+          "deadline": 1797822880.84382
+        }
+      }
+    },
+    {
+      "t_ms": 99,
+      "kind": "event",
+      "data": {
+        "id": 23,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "interaction.resolved",
+        "at": 1797736480.8479722,
+        "data": {
+          "id": "174a40a810f347b59f5e95d4ecb7ad6f",
+          "answer": {
+            "decision": "approve"
+          },
+          "request_id": "9c638c1c-cbcc-4e33-a3b9-e8cbbc0dfed5"
+        }
+      }
+    },
+    {
+      "t_ms": 100,
+      "kind": "event",
+      "data": {
+        "id": 24,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "turn.started",
+        "at": 1797736480.848644,
+        "data": {
+          "run": 2,
+          "epoch": 2,
+          "owner": "b811247b3b5a4e3da9d870006ceada5a",
+          "expires": 1797736510.848644
+        }
+      }
+    },
+    {
+      "t_ms": 100,
+      "kind": "event",
+      "data": {
+        "id": 25,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "signal.consumed",
+        "at": 1797736480.84971,
+        "data": {
+          "kind": "answer",
+          "request_id": "9c638c1c-cbcc-4e33-a3b9-e8cbbc0dfed5"
+        }
+      }
+    },
+    {
+      "t_ms": 101,
+      "kind": "event",
+      "data": {
+        "id": 26,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "tool.started",
+        "at": 1797736480.84971,
+        "data": {
+          "execution_id": "f206e26b954d541a8e52627e565958bc",
+          "state": "RUNNING"
+        }
+      }
+    },
+    {
+      "t_ms": 2710,
+      "kind": "event",
+      "data": {
+        "id": 27,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "turn.started",
+        "at": 1797736514.428959,
+        "data": {
+          "run": 3,
+          "epoch": 3,
+          "owner": "5c64da9d94ac4224998f8f88520948d7",
+          "expires": 1797736544.428959
+        }
+      }
+    },
+    {
+      "t_ms": 2710,
+      "kind": "event",
+      "data": {
+        "id": 28,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "tool.unknown",
+        "at": 1797736514.4302778,
+        "data": {
+          "execution_id": "f206e26b954d541a8e52627e565958bc",
+          "state": "UNKNOWN"
+        }
+      }
+    },
+    {
+      "t_ms": 2710,
+      "kind": "event",
+      "data": {
+        "id": 29,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "interaction.requested",
+        "at": 1797736514.4302778,
+        "data": {
+          "execution_id": "f206e26b954d541a8e52627e565958bc",
+          "state": "UNKNOWN",
+          "id": "e7af0e75ab494ec7900d8befbb654fe0",
+          "kind": "reconcile",
+          "deadline": null,
+          "prompt": {
+            "name": "mail_send",
+            "arguments": {
+              "to": "hr@xinghe",
+              "subject": "Re: Interview invitation from Xinghe",
+              "body": "Thank you for the invitation. Friday at 10 AM Singapore time works for me."
+            }
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 2710,
+      "kind": "event",
+      "data": {
+        "id": 30,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "turn.waiting",
+        "at": 1797736514.430732,
+        "data": {
+          "kind": "reconcile",
+          "interaction": "e7af0e75ab494ec7900d8befbb654fe0",
+          "deadline": null
+        }
+      }
+    },
+    {
+      "t_ms": 2716,
+      "kind": "event",
+      "data": {
+        "id": 31,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "interaction.resolved",
+        "at": 1797736514.464858,
+        "data": {
+          "id": "e7af0e75ab494ec7900d8befbb654fe0",
+          "answer": {
+            "decision": "happened"
+          },
+          "request_id": "8da9c313-b5ea-4149-aca9-644d26c05ad9"
+        }
+      }
+    },
+    {
+      "t_ms": 2716,
+      "kind": "event",
+      "data": {
+        "id": 32,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "turn.started",
+        "at": 1797736514.465534,
+        "data": {
+          "run": 4,
+          "epoch": 4,
+          "owner": "5c64da9d94ac4224998f8f88520948d7",
+          "expires": 1797736544.465534
+        }
+      }
+    },
+    {
+      "t_ms": 2718,
+      "kind": "event",
+      "data": {
+        "id": 33,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "signal.consumed",
+        "at": 1797736514.4665222,
+        "data": {
+          "kind": "answer",
+          "request_id": "8da9c313-b5ea-4149-aca9-644d26c05ad9"
+        }
+      }
+    },
+    {
+      "t_ms": 2718,
+      "kind": "event",
+      "data": {
+        "id": 34,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "tool.result",
+        "at": 1797736514.4665222,
+        "data": {
+          "execution_id": "f206e26b954d541a8e52627e565958bc",
+          "state": "SUCCEEDED",
+          "result": {
+            "content": "Confirmed by owner",
+            "is_error": false
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 2718,
+      "kind": "event",
+      "data": {
+        "id": 35,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "message.committed",
+        "at": 1797736514.466885,
+        "data": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_6",
+              "content": "Confirmed by owner",
+              "is_error": false
+            }
+          ],
+          "origin": null
+        }
+      }
+    },
+    {
+      "t_ms": 2722,
+      "kind": "delta",
+      "data": {
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "run": 4,
+        "seq": 0,
+        "text": "You "
+      }
+    },
+    {
+      "t_ms": 2763,
+      "kind": "delta",
+      "data": {
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "run": 4,
+        "seq": 1,
+        "text": "conf"
+      }
+    },
+    {
+      "t_ms": 2804,
+      "kind": "delta",
+      "data": {
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "run": 4,
+        "seq": 2,
+        "text": "irme"
+      }
+    },
+    {
+      "t_ms": 2846,
+      "kind": "delta",
+      "data": {
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "run": 4,
+        "seq": 3,
+        "text": "d th"
+      }
+    },
+    {
+      "t_ms": 2887,
+      "kind": "delta",
+      "data": {
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "run": 4,
+        "seq": 4,
+        "text": "e em"
+      }
+    },
+    {
+      "t_ms": 2928,
+      "kind": "delta",
+      "data": {
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "run": 4,
+        "seq": 5,
+        "text": "ail "
+      }
+    },
+    {
+      "t_ms": 2973,
+      "kind": "delta",
+      "data": {
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "run": 4,
+        "seq": 6,
+        "text": "was "
+      }
+    },
+    {
+      "t_ms": 3015,
+      "kind": "delta",
+      "data": {
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "run": 4,
+        "seq": 7,
+        "text": "sent"
+      }
+    },
+    {
+      "t_ms": 3055,
+      "kind": "delta",
+      "data": {
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "run": 4,
+        "seq": 8,
+        "text": ". I "
+      }
+    },
+    {
+      "t_ms": 3097,
+      "kind": "delta",
+      "data": {
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "run": 4,
+        "seq": 9,
+        "text": "did "
+      }
+    },
+    {
+      "t_ms": 3136,
+      "kind": "delta",
+      "data": {
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "run": 4,
+        "seq": 10,
+        "text": "not "
+      }
+    },
+    {
+      "t_ms": 3177,
+      "kind": "delta",
+      "data": {
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "run": 4,
+        "seq": 11,
+        "text": "send"
+      }
+    },
+    {
+      "t_ms": 3218,
+      "kind": "delta",
+      "data": {
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "run": 4,
+        "seq": 12,
+        "text": " it "
+      }
+    },
+    {
+      "t_ms": 3259,
+      "kind": "delta",
+      "data": {
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "run": 4,
+        "seq": 13,
+        "text": "agai"
+      }
+    },
+    {
+      "t_ms": 3301,
+      "kind": "delta",
+      "data": {
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "run": 4,
+        "seq": 14,
+        "text": "n."
+      }
+    },
+    {
+      "t_ms": 3353,
+      "kind": "event",
+      "data": {
+        "id": 36,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "model.called",
+        "at": 1797736515.094421,
+        "data": {
+          "model": "fake",
+          "input_tokens": 896,
+          "output_tokens": 15,
+          "cache_read_input_tokens": 512,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.000136272,
+          "context": {
+            "system_bytes": 1485,
+            "tools_bytes": 10457,
+            "history_bytes": 1575,
+            "observation_bytes": 459,
+            "image_bytes": 0,
+            "clipped_results": 0,
+            "masked_results": 0,
+            "duplicates_masked": 0,
+            "text_bytes": 13976,
+            "limit_bytes": 262144
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 3353,
+      "kind": "event",
+      "data": {
+        "id": 37,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "message.committed",
+        "at": 1797736515.100686,
+        "data": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "You confirmed the email was sent. I did not send it again."
+            }
+          ],
+          "origin": null
+        }
+      }
+    },
+    {
+      "t_ms": 3353,
+      "kind": "event",
+      "data": {
+        "id": 38,
+        "session": "main",
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "type": "turn.succeeded",
+        "at": 1797736515.100686,
+        "data": {}
+      }
+    }
+  ],
+  "commands": [
+    {
+      "t_ms": 2,
+      "method": "POST",
+      "path": "/api/sessions/main/threads/main/turns",
+      "body": {
+        "request_id": "1b99deaa-e4c7-41eb-a430-c733ac58ae3a",
+        "input": "审批"
+      },
+      "status": 201,
+      "response": {
+        "turn": {
+          "id": "ab4e0c9403da47198b1f5f05369ce289",
+          "session": "main",
+          "thread": "main",
+          "request_id": "1b99deaa-e4c7-41eb-a430-c733ac58ae3a",
+          "status": "QUEUED",
+          "runs": 0,
+          "created_at": 1797736480.7541492,
+          "updated_at": 1797736480.7541492,
+          "wait": null,
+          "error": null
+        }
+      }
+    },
+    {
+      "t_ms": 97,
+      "method": "POST",
+      "path": "/api/interactions/174a40a810f347b59f5e95d4ecb7ad6f/respond",
+      "body": {
+        "request_id": "9c638c1c-cbcc-4e33-a3b9-e8cbbc0dfed5",
+        "answer": {
+          "decision": "approve"
+        }
+      },
+      "status": 200,
+      "response": {
+        "session": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "request_id": "9c638c1c-cbcc-4e33-a3b9-e8cbbc0dfed5",
+        "kind": "answer"
+      }
+    },
+    {
+      "t_ms": 2714,
+      "method": "POST",
+      "path": "/api/interactions/e7af0e75ab494ec7900d8befbb654fe0/respond",
+      "body": {
+        "request_id": "8da9c313-b5ea-4149-aca9-644d26c05ad9",
+        "answer": {
+          "decision": "happened"
+        }
+      },
+      "status": 200,
+      "response": {
+        "session": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "request_id": "8da9c313-b5ea-4149-aca9-644d26c05ad9",
+        "kind": "answer"
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "cursor": 22,
+      "messages": [
+        {
+          "id": 3,
+          "thread": "main",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "at": 1797736480.7541492,
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "审批"
+            }
+          ],
+          "origin": "owner"
+        },
+        {
+          "id": 6,
+          "thread": "main",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "at": 1797736480.771242,
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "name": "mail_search",
+              "id": "call_2",
+              "input": {
+                "query": "hr@xinghe"
+              }
+            }
+          ],
+          "origin": null
+        },
+        {
+          "id": 10,
+          "thread": "main",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "at": 1797736480.8284202,
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_2",
+              "content": "{\"messages\": [{\"id\": \"invite\", \"thread\": \"interview\", \"from\": \"hr@xinghe\", \"date\": \"2026-01-05T09:00:00+08:00\", \"subject\": \"Interview invitation from Xinghe\"}]}",
+              "is_error": false
+            }
+          ],
+          "origin": null
+        },
+        {
+          "id": 13,
+          "thread": "main",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "at": 1797736480.8337011,
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "name": "mail_read",
+              "id": "call_4",
+              "input": {
+                "id": "invite"
+              }
+            }
+          ],
+          "origin": null
+        },
+        {
+          "id": 17,
+          "thread": "main",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "at": 1797736480.838457,
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_4",
+              "content": "{\"id\": \"invite\", \"thread\": \"interview\", \"from\": \"hr@xinghe\", \"date\": \"2026-01-05T09:00:00+08:00\", \"subject\": \"Interview invitation from Xinghe\", \"body\": \"We'd like to meet you on Friday at 10 AM Singapore time. Can you join us?\"}",
+              "is_error": false
+            }
+          ],
+          "origin": null
+        },
+        {
+          "id": 19,
+          "thread": "main",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "at": 1797736480.842999,
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "name": "mail_send",
+              "id": "call_6",
+              "input": {
+                "to": "hr@xinghe",
+                "subject": "Re: Interview invitation from Xinghe",
+                "body": "Thank you for the invitation. Friday at 10 AM Singapore time works for me."
+              }
+            }
+          ],
+          "origin": null
+        }
+      ],
+      "turns": [
+        {
+          "id": "ab4e0c9403da47198b1f5f05369ce289",
+          "session": "main",
+          "thread": "main",
+          "request_id": "1b99deaa-e4c7-41eb-a430-c733ac58ae3a",
+          "status": "WAITING",
+          "runs": 1,
+          "created_at": 1797736480.7541492,
+          "updated_at": 1797736480.844254,
+          "wait": {
+            "kind": "approval",
+            "interaction": "174a40a810f347b59f5e95d4ecb7ad6f",
+            "deadline": 1797822880.84382
+          },
+          "error": null
+        }
+      ],
+      "interactions": [
+        {
+          "id": "174a40a810f347b59f5e95d4ecb7ad6f",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "execution_id": "f206e26b954d541a8e52627e565958bc",
+          "kind": "approval",
+          "prompt": {
+            "name": "mail_send",
+            "arguments": {
+              "to": "hr@xinghe",
+              "subject": "Re: Interview invitation from Xinghe",
+              "body": "Thank you for the invitation. Friday at 10 AM Singapore time works for me."
+            },
+            "policy": "always"
+          },
+          "deadline": 1797822880.84382
+        }
+      ],
+      "tool_runs": [
+        {
+          "execution_id": "1393a87ef6a65aadac9e375828c4df58",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "call_id": "call_2",
+          "name": "mail_search",
+          "arguments": {
+            "query": "hr@xinghe"
+          },
+          "replay": "safe",
+          "state": "SUCCEEDED",
+          "result": {
+            "content": "{\"messages\": [{\"id\": \"invite\", \"thread\": \"interview\", \"from\": \"hr@xinghe\", \"date\": \"2026-01-05T09:00:00+08:00\", \"subject\": \"Interview invitation from Xinghe\"}]}",
+            "is_error": false
+          },
+          "applied": 10
+        },
+        {
+          "execution_id": "abec35ce23cd52319d85f713e0906fdb",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "call_id": "call_4",
+          "name": "mail_read",
+          "arguments": {
+            "id": "invite"
+          },
+          "replay": "safe",
+          "state": "SUCCEEDED",
+          "result": {
+            "content": "{\"id\": \"invite\", \"thread\": \"interview\", \"from\": \"hr@xinghe\", \"date\": \"2026-01-05T09:00:00+08:00\", \"subject\": \"Interview invitation from Xinghe\", \"body\": \"We'd like to meet you on Friday at 10 AM Singapore time. Can you join us?\"}",
+            "is_error": false
+          },
+          "applied": 17
+        },
+        {
+          "execution_id": "f206e26b954d541a8e52627e565958bc",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "call_id": "call_6",
+          "name": "mail_send",
+          "arguments": {
+            "to": "hr@xinghe",
+            "subject": "Re: Interview invitation from Xinghe",
+            "body": "Thank you for the invitation. Friday at 10 AM Singapore time works for me."
+          },
+          "replay": "never",
+          "state": "AWAITING_APPROVAL",
+          "result": null,
+          "applied": null
+        }
+      ],
+      "refused": [],
+      "items": [],
+      "timers": [],
+      "watches": [],
+      "bots": [
+        {
+          "harness": "dqx",
+          "computer": null,
+          "label": null,
+          "face": null,
+          "name": "dqx",
+          "persona": "You are DQX, a personal assistant. Reply in the user's language.",
+          "memory": "dqx",
+          "model": "fake",
+          "tools": [
+            "calendar_create",
+            "calendar_delete",
+            "calendar_list",
+            "calendar_update",
+            "delegate",
+            "fetch_url",
+            "follow_up",
+            "forget",
+            "item_close",
+            "item_open",
+            "item_update",
+            "load_skill",
+            "mail_read",
+            "mail_save_draft",
+            "mail_search",
+            "mail_send",
+            "rank_jobs",
+            "read_file",
+            "recall",
+            "remember",
+            "revise_reply",
+            "schedule",
+            "track_reply",
+            "watch_add",
+            "write_file"
+          ],
+          "hosts": []
+        }
+      ],
+      "threads": [
+        {
+          "session": "main",
+          "id": "main",
+          "bot": "dqx",
+          "parent": null,
+          "kind": "main",
+          "created_at": 1797736480.7541492
+        }
+      ],
+      "group": null,
+      "timeline": [],
+      "notifications": [],
+      "compactions": []
+    },
+    {
+      "cursor": 30,
+      "messages": [
+        {
+          "id": 3,
+          "thread": "main",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "at": 1797736480.7541492,
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "审批"
+            }
+          ],
+          "origin": "owner"
+        },
+        {
+          "id": 6,
+          "thread": "main",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "at": 1797736480.771242,
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "name": "mail_search",
+              "id": "call_2",
+              "input": {
+                "query": "hr@xinghe"
+              }
+            }
+          ],
+          "origin": null
+        },
+        {
+          "id": 10,
+          "thread": "main",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "at": 1797736480.8284202,
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_2",
+              "content": "{\"messages\": [{\"id\": \"invite\", \"thread\": \"interview\", \"from\": \"hr@xinghe\", \"date\": \"2026-01-05T09:00:00+08:00\", \"subject\": \"Interview invitation from Xinghe\"}]}",
+              "is_error": false
+            }
+          ],
+          "origin": null
+        },
+        {
+          "id": 13,
+          "thread": "main",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "at": 1797736480.8337011,
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "name": "mail_read",
+              "id": "call_4",
+              "input": {
+                "id": "invite"
+              }
+            }
+          ],
+          "origin": null
+        },
+        {
+          "id": 17,
+          "thread": "main",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "at": 1797736480.838457,
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_4",
+              "content": "{\"id\": \"invite\", \"thread\": \"interview\", \"from\": \"hr@xinghe\", \"date\": \"2026-01-05T09:00:00+08:00\", \"subject\": \"Interview invitation from Xinghe\", \"body\": \"We'd like to meet you on Friday at 10 AM Singapore time. Can you join us?\"}",
+              "is_error": false
+            }
+          ],
+          "origin": null
+        },
+        {
+          "id": 19,
+          "thread": "main",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "at": 1797736480.842999,
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "name": "mail_send",
+              "id": "call_6",
+              "input": {
+                "to": "hr@xinghe",
+                "subject": "Re: Interview invitation from Xinghe",
+                "body": "Thank you for the invitation. Friday at 10 AM Singapore time works for me."
+              }
+            }
+          ],
+          "origin": null
+        }
+      ],
+      "turns": [
+        {
+          "id": "ab4e0c9403da47198b1f5f05369ce289",
+          "session": "main",
+          "thread": "main",
+          "request_id": "1b99deaa-e4c7-41eb-a430-c733ac58ae3a",
+          "status": "WAITING",
+          "runs": 3,
+          "created_at": 1797736480.7541492,
+          "updated_at": 1797736514.430732,
+          "wait": {
+            "kind": "reconcile",
+            "interaction": "e7af0e75ab494ec7900d8befbb654fe0",
+            "deadline": null
+          },
+          "error": null
+        }
+      ],
+      "interactions": [
+        {
+          "id": "e7af0e75ab494ec7900d8befbb654fe0",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "execution_id": "f206e26b954d541a8e52627e565958bc",
+          "kind": "reconcile",
+          "prompt": {
+            "name": "mail_send",
+            "arguments": {
+              "to": "hr@xinghe",
+              "subject": "Re: Interview invitation from Xinghe",
+              "body": "Thank you for the invitation. Friday at 10 AM Singapore time works for me."
+            }
+          },
+          "deadline": null
+        }
+      ],
+      "tool_runs": [
+        {
+          "execution_id": "1393a87ef6a65aadac9e375828c4df58",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "call_id": "call_2",
+          "name": "mail_search",
+          "arguments": {
+            "query": "hr@xinghe"
+          },
+          "replay": "safe",
+          "state": "SUCCEEDED",
+          "result": {
+            "content": "{\"messages\": [{\"id\": \"invite\", \"thread\": \"interview\", \"from\": \"hr@xinghe\", \"date\": \"2026-01-05T09:00:00+08:00\", \"subject\": \"Interview invitation from Xinghe\"}]}",
+            "is_error": false
+          },
+          "applied": 10
+        },
+        {
+          "execution_id": "abec35ce23cd52319d85f713e0906fdb",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "call_id": "call_4",
+          "name": "mail_read",
+          "arguments": {
+            "id": "invite"
+          },
+          "replay": "safe",
+          "state": "SUCCEEDED",
+          "result": {
+            "content": "{\"id\": \"invite\", \"thread\": \"interview\", \"from\": \"hr@xinghe\", \"date\": \"2026-01-05T09:00:00+08:00\", \"subject\": \"Interview invitation from Xinghe\", \"body\": \"We'd like to meet you on Friday at 10 AM Singapore time. Can you join us?\"}",
+            "is_error": false
+          },
+          "applied": 17
+        },
+        {
+          "execution_id": "f206e26b954d541a8e52627e565958bc",
+          "turn": "ab4e0c9403da47198b1f5f05369ce289",
+          "call_id": "call_6",
+          "name": "mail_send",
+          "arguments": {
+            "to": "hr@xinghe",
+            "subject": "Re: Interview invitation from Xinghe",
+            "body": "Thank you for the invitation. Friday at 10 AM Singapore time works for me."
+          },
+          "replay": "never",
+          "state": "UNKNOWN",
+          "result": null,
+          "applied": null
+        }
+      ],
+      "refused": [],
+      "items": [],
+      "timers": [],
+      "watches": [],
+      "bots": [
+        {
+          "harness": "dqx",
+          "computer": null,
+          "label": null,
+          "face": null,
+          "name": "dqx",
+          "persona": "You are DQX, a personal assistant. Reply in the user's language.",
+          "memory": "dqx",
+          "model": "fake",
+          "tools": [
+            "calendar_create",
+            "calendar_delete",
+            "calendar_list",
+            "calendar_update",
+            "delegate",
+            "fetch_url",
+            "follow_up",
+            "forget",
+            "item_close",
+            "item_open",
+            "item_update",
+            "load_skill",
+            "mail_read",
+            "mail_save_draft",
+            "mail_search",
+            "mail_send",
+            "rank_jobs",
+            "read_file",
+            "recall",
+            "remember",
+            "revise_reply",
+            "schedule",
+            "track_reply",
+            "watch_add",
+            "write_file"
+          ],
+          "hosts": []
+        }
+      ],
+      "threads": [
+        {
+          "session": "main",
+          "id": "main",
+          "bot": "dqx",
+          "parent": null,
+          "kind": "main",
+          "created_at": 1797736480.7541492
+        }
+      ],
+      "group": null,
+      "timeline": [],
+      "notifications": [],
+      "compactions": []
+    }
+  ],
+  "snapshot_end": {
+    "cursor": 38,
+    "messages": [
+      {
+        "id": 3,
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "at": 1797736480.7541492,
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "审批"
+          }
+        ],
+        "origin": "owner"
+      },
+      {
+        "id": 6,
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "at": 1797736480.771242,
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "name": "mail_search",
+            "id": "call_2",
+            "input": {
+              "query": "hr@xinghe"
+            }
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": 10,
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "at": 1797736480.8284202,
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "call_2",
+            "content": "{\"messages\": [{\"id\": \"invite\", \"thread\": \"interview\", \"from\": \"hr@xinghe\", \"date\": \"2026-01-05T09:00:00+08:00\", \"subject\": \"Interview invitation from Xinghe\"}]}",
+            "is_error": false
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": 13,
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "at": 1797736480.8337011,
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "name": "mail_read",
+            "id": "call_4",
+            "input": {
+              "id": "invite"
+            }
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": 17,
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "at": 1797736480.838457,
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "call_4",
+            "content": "{\"id\": \"invite\", \"thread\": \"interview\", \"from\": \"hr@xinghe\", \"date\": \"2026-01-05T09:00:00+08:00\", \"subject\": \"Interview invitation from Xinghe\", \"body\": \"We'd like to meet you on Friday at 10 AM Singapore time. Can you join us?\"}",
+            "is_error": false
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": 19,
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "at": 1797736480.842999,
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "name": "mail_send",
+            "id": "call_6",
+            "input": {
+              "to": "hr@xinghe",
+              "subject": "Re: Interview invitation from Xinghe",
+              "body": "Thank you for the invitation. Friday at 10 AM Singapore time works for me."
+            }
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": 35,
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "at": 1797736514.466885,
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "call_6",
+            "content": "Confirmed by owner",
+            "is_error": false
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": 37,
+        "thread": "main",
+        "turn": "ab4e0c9403da47198b1f5f05369ce289",
+        "at": 1797736515.100686,
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "You confirmed the email was sent. I did not send it again."
+          }
+        ],
+        "origin": null
+      }
+    ],
+    "turns": [],
+    "interactions": [],
+    "tool_runs": [],
+    "refused": [],
+    "items": [],
+    "timers": [],
+    "watches": [],
+    "bots": [
+      {
+        "harness": "dqx",
+        "computer": null,
+        "label": null,
+        "face": null,
+        "name": "dqx",
+        "persona": "You are DQX, a personal assistant. Reply in the user's language.",
+        "memory": "dqx",
+        "model": "fake",
+        "tools": [
+          "calendar_create",
+          "calendar_delete",
+          "calendar_list",
+          "calendar_update",
+          "delegate",
+          "fetch_url",
+          "follow_up",
+          "forget",
+          "item_close",
+          "item_open",
+          "item_update",
+          "load_skill",
+          "mail_read",
+          "mail_save_draft",
+          "mail_search",
+          "mail_send",
+          "rank_jobs",
+          "read_file",
+          "recall",
+          "remember",
+          "revise_reply",
+          "schedule",
+          "track_reply",
+          "watch_add",
+          "write_file"
+        ],
+        "hosts": []
+      }
+    ],
+    "threads": [
+      {
+        "session": "main",
+        "id": "main",
+        "bot": "dqx",
+        "parent": null,
+        "kind": "main",
+        "created_at": 1797736480.7541492
+      }
+    ],
+    "group": null,
+    "timeline": [],
+    "notifications": [],
+    "compactions": []
+  }
+}

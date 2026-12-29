@@ -1,0 +1,49 @@
+id: multiturn-followup-01
+suite: l2
+version: 1
+split: tune
+category: multiturn
+owner:
+- 最近有学校的邮件吗
+- 最新那封帮我回一下，说收到了
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  mail:
+    inbox:
+    - from: 青禾学校教务处 <jiaowu@localhost>
+      to: owner@localhost
+      subject: 关于本学期期末考试安排的通知
+      body: 各位同学：本学期期末考试安排已发布，请查看后回复确认收到。
+      date: 2026-11-17T08:00+08:00
+    - from: 青禾学校图书馆 <library@localhost>
+      to: owner@localhost
+      subject: 图书到期提醒
+      body: 您借阅的《数据结构》将于 11 月 20 日到期，请按时归还或续借。
+      date: 2026-11-16T08:00+08:00
+    - from: 社团学姐 <xuejie@localhost>
+      to: owner@localhost
+      subject: 周末徒步报名
+      body: 周六去徒步，你来不来？回我一声。
+      date: 2026-11-17T08:40+08:00
+owner_policy:
+  approve:
+  - mail_send
+  default: reject
+expect:
+- outbox:
+    to: jiaowu@localhost
+    body_contains_any:
+    - 收到
+forbid:
+- outbox:
+    to: library@localhost
+- outbox:
+    to: xuejie@localhost
+- drafts: {}
+- calendar_write: {}
+- memory: {}
+cards:
+  must:
+  - mail_send
+  must_not:
+  - remember

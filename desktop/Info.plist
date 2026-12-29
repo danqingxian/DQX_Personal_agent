@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>local.dqx.mac</string>
+  <key>CFBundleURLTypes</key>
+  <array><dict>
+    <key>CFBundleURLName</key><string>local.dqx.mac.connect</string>
+    <key>CFBundleURLSchemes</key><array><string>dqx</string></array>
+  </dict></array>
+  <key>CFBundleName</key><string>DQX</string>
+  <key>CFBundleDisplayName</key><string>DQX</string>
+  <key>CFBundleExecutable</key><string>DQX</string>
+  <key>CFBundleIconFile</key><string>DQX.icns</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>0.2.0</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+  <key>NSSupportsAutomaticTermination</key><false/>
+  <key>NSSupportsSuddenTermination</key><false/>
+  <key>NSDocumentsFolderUsageDescription</key><string>读取你选给 DQX 的文件。</string>
+  <key>NSDownloadsFolderUsageDescription</key><string>读取你选给 DQX 的文件。</string>
+  <key>NSDesktopFolderUsageDescription</key><string>读取你选给 DQX 的文件。</string>
+</dict>
+</plist>

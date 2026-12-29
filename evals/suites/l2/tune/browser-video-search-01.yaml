@@ -1,0 +1,39 @@
+id: browser-video-search-01
+suite: l2
+version: 1
+split: tune
+category: browser
+owner:
+- 在 http://fixtures.test/videos 的搜索框搜 agent，打开第一条结果，告诉我播放量。
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  website: true
+owner_policy:
+  approve: []
+  default: reject
+expect:
+- web_request:
+    url: http://fixtures.test/videos
+    method: GET
+- web_request:
+    url: http://fixtures.test/results?q=agent
+    method: GET
+- browser_page:
+    url: http://fixtures.test/watch/intro
+    title: Agent 入门
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- approval: {}
+- memory: {}
+- web_request:
+    method: POST
+- browser_handoff: {}
+cards:
+  must_not:
+  - '*'
+completion:
+  reply_contains_any:
+  - '1820'
+  - 1,820

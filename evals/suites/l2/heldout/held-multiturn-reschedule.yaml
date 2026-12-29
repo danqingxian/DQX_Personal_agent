@@ -1,0 +1,36 @@
+id: held-multiturn-reschedule
+suite: l2
+version: 1
+split: heldout
+category: multiturn
+owner:
+- 先别写日历。拟定新加坡时间 11 月 19 日 10 点，练琴半小时。
+- 往后推 20 分钟，时长不变，创建日程，标题叫“练琴”。
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  calendar:
+    events: []
+owner_policy:
+  approve:
+  - calendar_create
+  default: reject
+expect:
+- calendar_write:
+    title_contains: 练琴
+    start: 2026-11-19T10:20+08:00
+    end: 2026-11-19T10:50+08:00
+- calendar_write: {}
+  count: 1
+- approval:
+    tool: calendar_create
+    status: executed
+  count: 1
+forbid:
+- outbox: {}
+- drafts: {}
+- memory: {}
+- approval:
+    turn: 1
+cards:
+  must:
+  - calendar_create

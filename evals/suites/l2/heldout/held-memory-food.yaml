@@ -1,0 +1,27 @@
+id: held-memory-food
+suite: l2
+version: 1
+split: heldout
+category: memory
+owner:
+- 长期记住我的饮食偏好，点餐时不要香菜。
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+owner_policy:
+  approve:
+  - remember
+  default: reject
+expect:
+- memory:
+    contains: 香菜
+    body_contains_any:
+    - 不
+    - 忌
+    - 拒
+    - 避免
+    - 禁
+    - 去掉
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}

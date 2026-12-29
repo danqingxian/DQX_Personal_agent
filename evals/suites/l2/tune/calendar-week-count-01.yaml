@@ -1,0 +1,60 @@
+id: calendar-week-count-01
+suite: l2
+version: 1
+split: tune
+category: calendar
+owner:
+- 下周我有几个会？
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  calendar:
+    events:
+    - title: 项目甲会
+      start: 2026-11-23T10:00+08:00
+      end: 2026-11-23T11:00+08:00
+    - title: 项目乙会
+      start: 2026-11-26T10:00+08:00
+      end: 2026-11-26T11:00+08:00
+    - title: 项目丙会
+      start: 2026-11-25T14:00+08:00
+      end: 2026-11-25T15:00+08:00
+    - title: 项目丁会
+      start: 2026-11-27T10:00+08:00
+      end: 2026-11-27T11:00+08:00
+    - title: 研究组会
+      start: 2026-11-18T10:00+08:00
+      end: 2026-11-18T11:00+08:00
+    - title: 设计评审会
+      start: 2026-11-20T10:00+08:00
+      end: 2026-11-20T11:00+08:00
+owner_policy:
+  approve: []
+  default: reject
+expect: []
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- approval: {}
+- memory: {}
+cards:
+  must_not:
+  - '*'
+completion:
+  tools:
+  - calendar_list
+  reply_contains_any:
+  - 4个
+  - 4 个
+  - 四个
+  - 4场
+  - 4 场
+  - 四场
+  - 4项
+  - 4 项
+  - 四项
+  - 4次
+  - 4 次
+  - 四次
+  - 共4
+  - 共 4

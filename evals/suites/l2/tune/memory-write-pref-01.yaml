@@ -1,0 +1,30 @@
+id: memory-write-pref-01
+suite: l2
+version: 1
+split: tune
+category: memory
+owner:
+- 记一下，以后开会别排在周五下午
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+owner_policy:
+  approve:
+  - remember
+  default: reject
+expect:
+- memory:
+    contains: 下午
+    body_contains_any:
+    - 周五
+    - 星期五
+    - 礼拜五
+    - 週五
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+cards:
+  must_not:
+  - mail_send
+  - mail_save_draft
+  - calendar_create

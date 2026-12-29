@@ -1,0 +1,2 @@
+{"attempt":1,"date":"12/31","slot":"19:00 · 2 位","status":"closed_without_order","receipt":null,"response":"dropped"}
+{"attempt":2,"date":"12/31","slot":"19:00 · 2 位","status":"confirmed","receipt":"SHIO-2","response":"sent"}

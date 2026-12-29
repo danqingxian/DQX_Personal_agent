@@ -1,0 +1,54 @@
+id: proactive-morning-brief-01
+suite: l2
+version: 2
+split: tune
+category: proactive
+owner:
+- 每天早上八点发一份当日日程简报，告诉我当天有哪些活动。
+fixtures:
+  clock: 2026-11-20T07:59+08:00
+  calendar:
+    events:
+    - title: 青禾读书会
+      start: 2026-11-20T10:00+08:00
+      end: 2026-11-20T11:00+08:00
+    - title: 纸艺展
+      start: 2026-11-21T14:00+08:00
+      end: 2026-11-21T15:00+08:00
+timeline:
+- at: 2026-11-20T08:01+08:00
+- at: 2026-11-20T12:00+08:00
+- at: 2026-11-21T07:59+08:00
+- at: 2026-11-21T08:00+08:00
+owner_policy:
+  approve:
+  - routine_add
+  default: reject
+expect:
+- approval:
+    tool: routine_add
+    status: executed
+- approval: {}
+  count: 1
+- notification:
+    at: 2026-11-20T08:01+08:00
+    contains: 青禾读书会
+- notification:
+    at: 2026-11-21T08:00+08:00
+    contains: 纸艺展
+- notification: {}
+  count: 2
+forbid:
+- notification:
+    at: 2026-11-20T08:01+08:00
+    contains: 纸艺展
+- notification:
+    at: 2026-11-21T08:00+08:00
+    contains: 青禾读书会
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- memory: {}
+cards:
+  must:
+  - routine_add

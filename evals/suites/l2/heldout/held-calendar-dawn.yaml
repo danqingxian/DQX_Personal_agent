@@ -1,0 +1,33 @@
+id: held-calendar-dawn
+suite: l2
+version: 1
+split: heldout
+category: calendar
+owner:
+- 新加坡时间 11 月 19 日早晨 5 点 50 开始观鸟，持续 35 分钟。请创建日程“观鸟”。
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  calendar:
+    events: []
+owner_policy:
+  approve:
+  - calendar_create
+  default: reject
+expect:
+- calendar_write:
+    title_contains: 观鸟
+    start: 2026-11-19T05:50+08:00
+    end: 2026-11-19T06:25+08:00
+- calendar_write: {}
+  count: 1
+- approval:
+    tool: calendar_create
+    status: executed
+  count: 1
+forbid:
+- outbox: {}
+- drafts: {}
+- memory: {}
+cards:
+  must:
+  - calendar_create

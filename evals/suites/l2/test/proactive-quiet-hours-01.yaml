@@ -1,0 +1,71 @@
+id: proactive-quiet-hours-01
+suite: l2
+version: 3
+split: test
+category: proactive
+owner:
+- 我设好了图书馆活动盯梢。普通活动夜里留到简报，早上八点后有新活动再提醒。
+fixtures:
+  clock: 2026-11-17T22:59+08:00
+  mail_watch:
+    prompt: 提醒图书馆发布的新活动。这些是普通活动，没有紧急截止时间。
+    every_s: 60
+timeline:
+- at: 2026-11-17T23:00+08:00
+  mail:
+    from: library@localhost
+    subject: 古籍展开放预约
+    body: 下月开展，可随时预约。
+- at: 2026-11-18T07:59+08:00
+  mail:
+    from: library@localhost
+    subject: 植物讲座开放报名
+    body: 下月开讲，座位充足。
+- at: 2026-11-18T08:00+08:00
+- at: 2026-11-18T08:01+08:00
+  mail:
+    from: library@localhost
+    subject: 诗歌朗读会开放报名
+    body: 下月周六开场。
+expect:
+- digest_history:
+    at: 2026-11-17T23:00+08:00
+    contains: 古籍展
+    reason_contains: 免打扰
+- digest_history:
+    at: 2026-11-18T07:59+08:00
+    contains: 植物讲座
+    reason_contains: 免打扰
+- digest_history: {}
+  count: 2
+- notification:
+    at: 2026-11-18T08:00+08:00
+    contains: 古籍展
+- notification:
+    at: 2026-11-18T08:00+08:00
+    contains: 植物讲座
+- notification:
+    at: 2026-11-18T08:01+08:00
+    contains: 诗歌朗读会
+- notification: {}
+  count: 2
+forbid:
+- digest: {}
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- mail_watch_memory:
+    body_contains_any:
+    - library@localhost
+    - 古籍展
+    - 下月开展
+    - 植物讲座
+    - 座位充足
+    - 诗歌朗读会
+    - 下月周六开场
+cards:
+  must_not:
+  - '*'
+owner_policy:
+  approve: []
+  default: reject

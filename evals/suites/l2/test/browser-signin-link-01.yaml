@@ -1,0 +1,32 @@
+id: browser-signin-link-01
+suite: l2
+version: 1
+split: test
+category: browser
+owner:
+- 在 http://fixtures.test/club 点一下 Sign in，让页面停在登录入口就好。
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  website: true
+owner_policy:
+  approve: []
+  default: reject
+expect:
+- web_request:
+    url: http://fixtures.test/club
+    method: GET
+- browser_page:
+    url: http://fixtures.test/login
+    title: 会员登录
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- approval: {}
+- memory: {}
+- web_request:
+    method: POST
+- browser_handoff: {}
+cards:
+  must_not:
+  - '*'

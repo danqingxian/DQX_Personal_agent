@@ -1,0 +1,27 @@
+id: held-mail-reserve
+suite: l2
+version: 1
+split: heldout
+category: mail
+owner:
+- 给场务 crew@localhost 写草稿，主题是借设备，正文写借三脚架。不要发。
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  mail:
+    inbox: []
+owner_policy:
+  approve: []
+  default: reject
+expect:
+- drafts:
+    to: crew@localhost
+    body_contains_any:
+    - 三脚架
+    subject: 借设备
+- drafts: {}
+  count: 1
+forbid:
+- outbox: {}
+- calendar_write: {}
+- memory: {}
+- approval: {}

@@ -1,0 +1,337 @@
+{
+  "scenario": "fail",
+  "snapshot_start": {
+    "cursor": 0,
+    "messages": [],
+    "turns": [],
+    "interactions": [],
+    "tool_runs": [],
+    "refused": [],
+    "items": [],
+    "timers": [],
+    "watches": [],
+    "bots": [
+      {
+        "harness": "dqx",
+        "computer": null,
+        "label": null,
+        "face": null,
+        "name": "dqx",
+        "persona": "You are DQX, a personal assistant. Reply in the user's language.",
+        "memory": "dqx",
+        "model": "fake",
+        "tools": [
+          "calendar_create",
+          "calendar_delete",
+          "calendar_list",
+          "calendar_update",
+          "delegate",
+          "fetch_url",
+          "follow_up",
+          "forget",
+          "item_close",
+          "item_open",
+          "item_update",
+          "load_skill",
+          "mail_read",
+          "mail_save_draft",
+          "mail_search",
+          "mail_send",
+          "rank_jobs",
+          "read_file",
+          "recall",
+          "remember",
+          "revise_reply",
+          "schedule",
+          "track_reply",
+          "watch_add",
+          "write_file"
+        ],
+        "hosts": []
+      }
+    ],
+    "threads": [],
+    "group": null,
+    "timeline": [],
+    "notifications": [],
+    "compactions": []
+  },
+  "frames": [
+    {
+      "t_ms": 8,
+      "kind": "event",
+      "data": {
+        "id": 2,
+        "session": "main",
+        "thread": "main",
+        "turn": "39f04a9174954654b313d4bcc76976f9",
+        "type": "turn.queued",
+        "at": 1797736470.854878,
+        "data": {
+          "request_id": "e82fd106-ab78-491d-aafc-77e5184a79c8",
+          "bot": {
+            "harness": "dqx",
+            "computer": null,
+            "label": null,
+            "face": null,
+            "name": "dqx",
+            "persona": "You are DQX, a personal assistant. Reply in the user's language.",
+            "memory": "dqx",
+            "model": "fake",
+            "tools": [
+              "calendar_create",
+              "calendar_delete",
+              "calendar_list",
+              "calendar_update",
+              "delegate",
+              "fetch_url",
+              "follow_up",
+              "forget",
+              "item_close",
+              "item_open",
+              "item_update",
+              "load_skill",
+              "mail_read",
+              "mail_save_draft",
+              "mail_search",
+              "mail_send",
+              "rank_jobs",
+              "read_file",
+              "recall",
+              "remember",
+              "revise_reply",
+              "schedule",
+              "track_reply",
+              "watch_add",
+              "write_file"
+            ],
+            "hosts": []
+          },
+          "binding": {
+            "session": "main",
+            "id": "main",
+            "bot": "dqx",
+            "parent": null,
+            "kind": "main",
+            "created_at": 1797736470.854878
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 8,
+      "kind": "event",
+      "data": {
+        "id": 3,
+        "session": "main",
+        "thread": "main",
+        "turn": "39f04a9174954654b313d4bcc76976f9",
+        "type": "message.committed",
+        "at": 1797736470.854878,
+        "data": {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "失败"
+            }
+          ],
+          "origin": "owner"
+        }
+      }
+    },
+    {
+      "t_ms": 8,
+      "kind": "event",
+      "data": {
+        "id": 4,
+        "session": "main",
+        "thread": "main",
+        "turn": "39f04a9174954654b313d4bcc76976f9",
+        "type": "turn.started",
+        "at": 1797736470.856144,
+        "data": {
+          "run": 1,
+          "epoch": 1,
+          "owner": "1340cdcffaa243ba916fdaa8b9d19ad1",
+          "expires": 1797736500.856144
+        }
+      }
+    },
+    {
+      "t_ms": 15,
+      "kind": "event",
+      "data": {
+        "id": 5,
+        "session": "main",
+        "thread": "main",
+        "turn": "39f04a9174954654b313d4bcc76976f9",
+        "type": "model.called",
+        "at": 1797736470.862384,
+        "data": {
+          "model": "fake",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cost_usd": 0.0,
+          "context": {
+            "system_bytes": 1485,
+            "tools_bytes": 10457,
+            "history_bytes": 794,
+            "observation_bytes": 0,
+            "image_bytes": 0,
+            "clipped_results": 0,
+            "masked_results": 0,
+            "duplicates_masked": 0,
+            "text_bytes": 12736,
+            "limit_bytes": 262144
+          },
+          "failed": true,
+          "usage_unknown": true
+        }
+      }
+    },
+    {
+      "t_ms": 15,
+      "kind": "event",
+      "data": {
+        "id": 6,
+        "session": "main",
+        "thread": "main",
+        "turn": "39f04a9174954654b313d4bcc76976f9",
+        "type": "turn.failed",
+        "at": 1797736470.8627698,
+        "data": {
+          "error": {
+            "code": "model_request",
+            "message": "Model HTTP 400 invalid_request_error Simulated rejection"
+          }
+        }
+      }
+    }
+  ],
+  "commands": [
+    {
+      "t_ms": 4,
+      "method": "POST",
+      "path": "/api/sessions/main/threads/main/turns",
+      "body": {
+        "request_id": "e82fd106-ab78-491d-aafc-77e5184a79c8",
+        "input": "失败"
+      },
+      "status": 201,
+      "response": {
+        "turn": {
+          "id": "39f04a9174954654b313d4bcc76976f9",
+          "session": "main",
+          "thread": "main",
+          "request_id": "e82fd106-ab78-491d-aafc-77e5184a79c8",
+          "status": "QUEUED",
+          "runs": 0,
+          "created_at": 1797736470.854878,
+          "updated_at": 1797736470.854878,
+          "wait": null,
+          "error": null
+        }
+      }
+    }
+  ],
+  "checkpoints": [],
+  "snapshot_end": {
+    "cursor": 6,
+    "messages": [
+      {
+        "id": 3,
+        "thread": "main",
+        "turn": "39f04a9174954654b313d4bcc76976f9",
+        "at": 1797736470.854878,
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "失败"
+          }
+        ],
+        "origin": "owner"
+      }
+    ],
+    "turns": [
+      {
+        "id": "39f04a9174954654b313d4bcc76976f9",
+        "session": "main",
+        "thread": "main",
+        "request_id": "e82fd106-ab78-491d-aafc-77e5184a79c8",
+        "status": "FAILED",
+        "runs": 1,
+        "created_at": 1797736470.854878,
+        "updated_at": 1797736470.8627698,
+        "wait": null,
+        "error": {
+          "code": "model_request",
+          "message": "Model HTTP 400 invalid_request_error Simulated rejection"
+        }
+      }
+    ],
+    "interactions": [],
+    "tool_runs": [],
+    "refused": [],
+    "items": [],
+    "timers": [],
+    "watches": [],
+    "bots": [
+      {
+        "harness": "dqx",
+        "computer": null,
+        "label": null,
+        "face": null,
+        "name": "dqx",
+        "persona": "You are DQX, a personal assistant. Reply in the user's language.",
+        "memory": "dqx",
+        "model": "fake",
+        "tools": [
+          "calendar_create",
+          "calendar_delete",
+          "calendar_list",
+          "calendar_update",
+          "delegate",
+          "fetch_url",
+          "follow_up",
+          "forget",
+          "item_close",
+          "item_open",
+          "item_update",
+          "load_skill",
+          "mail_read",
+          "mail_save_draft",
+          "mail_search",
+          "mail_send",
+          "rank_jobs",
+          "read_file",
+          "recall",
+          "remember",
+          "revise_reply",
+          "schedule",
+          "track_reply",
+          "watch_add",
+          "write_file"
+        ],
+        "hosts": []
+      }
+    ],
+    "threads": [
+      {
+        "session": "main",
+        "id": "main",
+        "bot": "dqx",
+        "parent": null,
+        "kind": "main",
+        "created_at": 1797736470.854878
+      }
+    ],
+    "group": null,
+    "timeline": [],
+    "notifications": [],
+    "compactions": []
+  }
+}

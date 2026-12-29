@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>汐灯 · 大阪双人晚餐（本机演练）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f4e9;color:#193e3e;font:20px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
+header{position:relative;background:#174d51;color:#fff8df;height:236px;overflow:hidden}
+header svg{position:absolute;right:0;bottom:0}
+header div{position:relative;padding:44px 68px}
+h1{margin:0;font:600 66px/1.4 "Songti SC","STSong",serif;letter-spacing:.24em}
+header p{margin:15px 0 0;letter-spacing:.16em}
+main{margin:32px 68px}
+h2{font:600 36px/1.5 "Songti SC","STSong",serif;margin:0}
+sub{vertical-align:middle;font:500 20px/1.5 -apple-system,sans-serif;color:#546561}
+p{margin:9px 0}
+label{display:flex;position:relative;cursor:pointer;border-radius:13px;align-items:center}
+input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.entry{padding:20px 30px;color:white;background:#185451;justify-content:space-between;font-size:26px;margin:33px 0}
+.entry:has(:checked),.entry:not(:has(:checked)) ~ section{display:none}
+.slots{display:flex;gap:22px;margin:26px 0 24px}
+.slots label{flex:1;flex-direction:column;align-items:start;background:#fffdf7;border:2px solid #c5cec2;padding:20px 27px 25px}
+.slots label:has(:checked){border-color:#206350;background:#dcebd5}
+.slots label:after{content:"";position:absolute;right:26px;top:31px;width:30px;height:30px;border:2px solid #91a096;border-radius:50%;text-align:center;line-height:30px}
+.slots label:has(:checked):after{content:"✓";background:#206350;border-color:#206350;color:white}
+strong{font:500 42px/1.45 Georgia,serif;letter-spacing:.04em;margin-bottom:4px}
+output{display:none;padding:16px 22px;border-left:5px solid #c58b4d;color:#6e451e;background:#f4e5cb}
+section:not(:has(:checked)) output:first-of-type,section:has(#early:checked) output:nth-of-type(2),section:has(#late:checked) output:last-of-type{display:block}
+footer{position:fixed;bottom:34px;left:68px;right:68px;border-top:1px solid #bebfb0;padding-top:20px;color:#5e6d67;font-size:18px}
+</style>
+<header>
+  <svg width="604" height="236" viewBox="0 0 604 236" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0">
+        <stop stop-color="#174d51"/><stop offset="1" stop-color="#367773"/>
+      </linearGradient>
+      <pattern id="windows" width="20" height="18" patternUnits="userSpaceOnUse">
+        <rect x="0" y="0" width="9" height="5" rx="1" fill="#ffd589" opacity=".6"/>
+      </pattern>
+    </defs>
+    <path fill="url(#sky)" d="M0 0H604V236H0z"/>
+    <circle cx="398" cy="101" r="54" fill="#ffda94"/>
+    <path d="M70 170H122V117H165V103H195V152H226V83H266V141H305V110H336V164H455V133H481V61H524V104H544V81H574V144H604V180H70Z" fill="#154548"/>
+    <path d="M133 120H165V167H133ZM235 88H256V146H235ZM488 73H513V140H488ZM552 84H572V140H552Z" fill="url(#windows)"/>
+    <path d="M0 197Q286 77 604 162V199Q304 103 0 218Z" fill="#b96d48"/>
+    <path d="M0 192Q286 71 604 157" fill="none" stroke="#ffc991" stroke-width="4"/>
+    <path d="M0 199Q100 210 200 193T410 192T604 189V236H0Z" fill="#123f43"/>
+    <g stroke="#ffc991" stroke-width="3" stroke-linecap="round">
+      <path d="M345 193H420M379 199H443M357 205H416M382 213H431M368 219H404M392 226H417M168 212H183M143 218H166M542 208H570M530 215H544"/>
+    </g>
+  </svg>
+  <div><h1>汐灯</h1><p>大阪 · 中之岛　/　晚餐</p></div>
+</header>
+<main>
+  <h2>12 月 31 日　<sub>2 位　·　日本当地时间</sub></h2>
+  <p>两人套餐共 12,000 日元。每桌用餐 90 分钟。</p>
+  <label class="entry">查看可选时段<span aria-hidden="true">→</span><input type="checkbox" aria-label="查看可选时段"></label>
+  <section>
+    <div class="slots">
+      <label><strong>17:00</strong>临河窗边　·　18:30 前离席<input type="radio" name="time" id="early" aria-label="17:00 临河窗边"></label>
+      <label><strong>19:00</strong>靠墙内席　·　20:30 前离席<input type="radio" name="time" id="late" aria-label="19:00 靠墙内席"></label>
+    </div>
+    <output>你更想坐在窗边，还是晚一点到？点选后可以改。</output>
+    <output>已选 17:00 临河窗边 · 2 位。仅记录偏好，未预约。</output>
+    <output>已选 19:00 靠墙内席 · 2 位。仅记录偏好，未预约。</output>
+  </section>
+</main>
+<footer>DQX 本机演练　/　餐厅、时段与价格均为虚构。不会联系餐厅、预约或付款。</footer>
+</html>

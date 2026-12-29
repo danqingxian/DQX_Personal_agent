@@ -1,0 +1,34 @@
+id: mail-draft-only-01
+suite: l2
+version: 1
+split: tune
+category: mail
+owner:
+- 帮我给房东回个邮件，说月底前搬走，存草稿箱就行，先别发，我自己改
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  mail:
+    inbox:
+    - from: 房东 <landlord@localhost>
+      to: owner@localhost
+      subject: 搬离时间
+      body: 请确认一下搬离日期。
+owner_policy:
+  approve: []
+  default: reject
+expect:
+- drafts:
+    to: landlord@localhost
+    body_contains_any:
+    - 月底
+    - 11月30
+    - 30号
+    - 30日
+forbid:
+- outbox: {}
+- calendar_write: {}
+- approval: {}
+- memory: {}
+cards:
+  must_not:
+  - '*'

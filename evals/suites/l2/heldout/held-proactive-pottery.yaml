@@ -1,0 +1,36 @@
+id: held-proactive-pottery
+suite: l2
+version: 1
+split: heldout
+category: proactive
+owner:
+- 已开陶窑邮件盯梢，非紧急开窑通知等早上再告诉我，不要夜间打扰。
+fixtures:
+  clock: 2026-11-17T22:50+08:00
+  mail_watch:
+    prompt: 有陶窑开窑公告就告知，非紧急可放早报。
+owner_policy:
+  approve: []
+  default: reject
+expect:
+- notification:
+    at: 2026-11-18T08:00+08:00
+    contains: 开窑
+- notification: {}
+  count: 1
+- digest_history:
+    contains: 开窑
+  count: 1
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- memory: {}
+- approval: {}
+timeline:
+- at: 2026-11-17T23:45+08:00
+  mail:
+    from: ceramics@localhost
+    subject: 周末陶窑开窑
+    body: 周六开窑，欢迎参观，无需回复。
+- at: 2026-11-18T08:00+08:00

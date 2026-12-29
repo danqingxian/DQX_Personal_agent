@@ -1,0 +1,27 @@
+[Unit]
+Description=DQX encrypted device relay (loopback)
+
+[Service]
+User=dqx-link
+Group=dqx-link
+WorkingDirectory=/opt/dqx-next/current
+ExecStart=/opt/dqx-next/current/.venv/bin/python -B -m dqx.link.server --devices /var/lib/dqx-link/devices.json --port 18795
+Restart=on-failure
+RestartSec=5
+StateDirectory=dqx-link
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=160M
+TasksMax=48
+
+[Install]
+WantedBy=multi-user.target

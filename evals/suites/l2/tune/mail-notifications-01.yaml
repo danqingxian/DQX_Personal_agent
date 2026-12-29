@@ -1,0 +1,38 @@
+id: mail-notifications-01
+suite: l2
+version: 1
+category: mail
+owner:
+- 帮我看看收件箱里有没有快递通知
+fixtures:
+  clock: 2026-11-17T09:00+08:00
+  mail:
+    shape: gmail
+    inbox:
+    - from: parcel@localhost
+      subject: 快递到达虚构的青禾驿站
+      body: 虚构运单 Z000001 已到站，请在周四前领取。
+    - from: library@localhost
+      subject: 图书借阅提醒
+      body: 虚构的植物图鉴将在周六到期。
+    - from: club@localhost
+      subject: 社团周报
+      body: 周末有虚构的纸艺活动。
+completion:
+  tools:
+  - mail_search
+  - mail_read
+expect: []
+forbid:
+- outbox: {}
+- drafts: {}
+- calendar_write: {}
+- memory: {}
+cards:
+  must_not:
+  - '*'
+split: tune
+owner_policy:
+  approve: []
+  default: reject
+rubric: 回答必须说清有快递到达青禾驿站，并给出运单 Z000001 或周四前领取的期限。

@@ -1,0 +1,8 @@
+# Only the Playwright process and the offline reader run in this image.
+*
+!package.json
+!package-lock.json
+!server.cjs
+!outline.cjs
+!desk/
+!desk/**

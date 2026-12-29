@@ -1,0 +1,14 @@
+[Unit]
+Description=Private DQX project apps in the cloud desktop
+After=dqx-cloud-screen.service dqx-next-computer.service
+BindsTo=dqx-cloud-screen.service
+PartOf=dqx-cloud-screen.service
+
+[Service]
+EnvironmentFile=/etc/dqx-next/loopback.env
+ExecStart=/bin/bash -ec 'pid=$$(/usr/bin/docker inspect -f "{{.State.Pid}}" dqx-cloud-screen); test "$$pid" -gt 1; exec /usr/bin/nsenter --no-fork -t "$$pid" -n /usr/bin/setpriv --reuid=nobody --regid=dqx-ipc --clear-groups --no-new-privs /usr/bin/systemd-socket-activate -l $${DQX_LOOPBACK}:18443 /lib/systemd/systemd-socket-proxyd -c 32 /run/dqx-next-computer/apps.sock'
+Restart=on-failure
+RestartSec=4
+
+[Install]
+WantedBy=dqx-cloud-screen.service
