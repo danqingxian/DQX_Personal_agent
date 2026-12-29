@@ -258,3 +258,4 @@ DQX 在购得的一套个人助手源码（v1.0.0）上二次开发。文中的"
 - [数据源插件](dqx/app/sources/NOTICE.md)
 - [助手包](dqx/app/pages/nuphos/packages/ORIGIN.md)（[LICENSE](dqx/app/pages/nuphos/packages/LICENSE)、[NOTICE](dqx/app/pages/nuphos/packages/NOTICE)）
 - [成果页组件](dqx/app/pages/spaces/assets/licenses/)
+- [DQX 的头像](web/src/assets/crew/NOTICE.md)
